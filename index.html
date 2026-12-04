@@ -25,7 +25,7 @@
 /* Readability refresh · December 2026 */
 :root{--muted:#b6b8c5;--line:rgba(255,255,255,.16)}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
-.card{background:#151820;border-color:#ffffff16;transform:none!important}
+.card{display:flex;flex-direction:column;background:#151820;border-color:#ffffff16;transform:none!important}.card>.cover{width:100%;flex-shrink:0}.card-info{width:100%;box-sizing:border-box;flex:1;display:flex;flex-direction:column}.card-action{margin-top:auto!important}.card-info p{margin-bottom:14px}.card-info .award{margin-bottom:14px}
 .card:hover{border-color:#e4c39d80;box-shadow:0 10px 30px #0005}
 .card-info{padding:18px 12px 4px}.card-info h3{font-size:19px;line-height:1.5;color:#faf8f4}.card-info p{font-size:14px;color:#bfc1ce;line-height:1.7}
 .kind{display:block;color:#d5bf9d;font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:.4px}
