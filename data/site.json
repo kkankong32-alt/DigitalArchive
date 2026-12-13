@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "brand": "쓰로인훈쌤",
+  "title": "쓰로인훈쌤 디지털 아카이브",
+  "description": "딸깍 바이브교실부터 디지털 창작까지. 작품을 발견하고, 직접 체험하고, 수업 자료와 활용 영상을 만나는 쓰로인훈쌤의 아카이브.",
+  "publicBaseUrl": "https://kkankong32-alt.github.io/DigitalArchive/",
+  "gaId": "G-DC7N6KQBG0",
+  "collections": {
+    "classroom": {
+      "title": "딸깍 바이브교실",
+      "description": "직접 체험하고 탐구하는 수업·학습 콘텐츠"
+    },
+    "teacher": {
+      "title": "교사용 도구·자료",
+      "description": "수업과 교실의 일을 돕는 도구"
+    },
+    "ai-studio": {
+      "title": "AI 창작 스튜디오",
+      "description": "AI와 함께 만드는 영상과 이야기"
+    },
+    "research": {
+      "title": "연구·프로젝트",
+      "description": "연구와 협업의 기록"
+    },
+    "gallery": {
+      "title": "창작 전시",
+      "description": "교과의 경계를 넘어선 창작물"
+    }
+  },
+  "featuredIds": [
+    "sci-earthmotion",
+    "sci-body",
+    "math-binteumeopsi",
+    "math-triangle-art"
+  ],
+  "recommendedVideoIds": [
+    "qtxjuvSLiF4",
+    "_9emL07AxDc",
+    "grWkF6fewhM",
+    "outZHPRVB04",
+    "P6ZXg-JxxRA",
+    "EgE_726geE4",
+    "q5YfKgZNlno",
+    "2CH-LoUAw2o"
+  ],
+  "creator": {
+    "name": "쓰로인훈쌤 · 김종훈",
+    "description": "교사의 상상을 학생이 직접 체험하는 콘텐츠로 만듭니다. 딸깍 바이브교실에서 시작해, 수업과 디지털 창작의 기록을 함께 나눕니다.",
+    "links": [
+      {
+        "platform": "youtube",
+        "label": "유튜브 채널",
+        "url": "https://www.youtube.com/channel/UCWX_KwUv-U3rIXW3koI0dwQ"
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/throin_hoon/",
+        "verification": "user-confirmed",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "platform": "threads",
+        "label": "Threads",
+        "url": "https://www.threads.com/@throin_hoon",
+        "verification": "user-confirmed",
+        "verifiedAt": "2026-12-12"
+      }
+    ]
+  }
+}

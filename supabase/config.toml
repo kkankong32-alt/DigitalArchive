@@ -1,0 +1,20 @@
+project_id = "digital-archive-staging"
+# Only local/staging configuration. Handlers verify Auth tokens themselves.
+[functions.community-write]
+verify_jwt = false
+[functions.community-upload]
+verify_jwt = false
+[functions.image-process]
+verify_jwt = false
+[functions.community-private-media]
+verify_jwt = false
+[functions.community-media]
+verify_jwt = false
+[functions.community-cleanup]
+verify_jwt = false
+[functions.social-oauth]
+verify_jwt = false
+[functions.social-sync]
+verify_jwt = false
+[functions.social-feed]
+verify_jwt = false

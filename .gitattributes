@@ -1,0 +1,2 @@
+# Preserve the exact reviewed asset manifest bytes across Windows and CI.
+assets/covers/manifest.json -text

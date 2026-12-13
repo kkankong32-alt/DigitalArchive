@@ -1,0 +1,12 @@
+{
+  "monthly": {
+    "month": "2026-12",
+    "title": "한 학기의 배움을, 나만의 작품으로",
+    "description": "한 해를 돌아보며 자료를 그래프로 표현하고, 도형으로 새로운 장면을 만들어 보는 수업을 제안합니다.",
+    "workIds": [
+      "math-linegraph",
+      "math-triangle-art",
+      "math-binteumeopsi"
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DigitalArchive public catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "description",
+      "thumbnail",
+      "collection",
+      "kind",
+      "gameUrl",
+      "actionLabel",
+      "visibility",
+      "status"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "collection": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "minLength": 1
+      },
+      "gameUrl": {
+        "type": "string",
+        "minLength": 1,
+        "format": "uri"
+      },
+      "actionLabel": {
+        "type": "string",
+        "minLength": 1
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "semester": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "curriculumLabel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "recommendedTime": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "expectedOutcome": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "intent": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "creator": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ownership": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "aliases": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "subjects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "audience": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "learningGoals": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "devices": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "usageGuide": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "grades": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "units": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "curriculum": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "players": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "thumbnail": {
+        "type": "object",
+        "required": [
+          "original",
+          "variants"
+        ],
+        "properties": {
+          "original": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "src",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "resources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "type",
+            "url",
+            "loginRequired"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "quiz",
+                "web-worksheet",
+                "teacher-page",
+                "download"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "loginRequired": {
+              "type": "boolean"
+            },
+            "format": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileSize": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "license": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verifiedAt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "videos": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "videoId",
+            "title",
+            "type",
+            "purpose",
+            "url"
+          ],
+          "properties": {
+            "videoId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{11}$"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "youtube"
+              ]
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      },
+      "awards": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "label",
+            "verification",
+            "source"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "verification": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "legacyLabel": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "contributors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "role"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "verifiedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "visibility": {
+        "enum": [
+          "public",
+          "unlisted",
+          "private",
+          "draft"
+        ]
+      },
+      "status": {
+        "enum": [
+          "planned",
+          "developing",
+          "published",
+          "archived"
+        ]
+      },
+      "provenance": {
+        "type": "object"
+      }
+    }
+  }
+}

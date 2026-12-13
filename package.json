@@ -1,0 +1,16 @@
+{
+  "name": "throin-digital-archive",
+  "private": true,
+  "version": "0.4.0",
+  "description": "Local validation and public SDK bundling; no deployment scripts",
+  "scripts": {
+    "test:phase4": "node --test tests/phase4-*.test.mjs",
+    "build:sdk": "node scripts/build_community_sdk.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@imagemagick/magick-wasm": "0.0.47",
+    "@supabase/supabase-js": "2.120.0",
+    "esbuild": "0.28.2"
+  }
+}

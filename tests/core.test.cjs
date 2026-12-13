@@ -1,0 +1,60 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const core=require('../assets/archive-core.js'),analytics=require('../assets/analytics.js');
+const data=require('../data/content.json'),site=require('../data/site.json');
+let checks=0;function check(name,fn){fn();checks++;console.log('PASS '+name);}
+check('23 public works, stable distinct IDs',()=>{assert.equal(core.publicItems(data).length,23);assert.equal(new Set(data.map(t=>t.id)).size,23);});
+check('Search: grade-semester, whitespace, alias, resource tag',()=>{
+ assert.deepEqual(core.select(data,{query:'4-2 분수'},site).map(t=>t.id),['math-fraction-cafe']);
+ assert.deepEqual(core.select(data,{query:'각 잡아라'},site).map(t=>t.id),['math-angle']);
+ assert.equal(core.select(data,{query:'교사용 자료'},site).length,4);
+ assert.ok(core.select(data,{query:'창작 게임'},site).length>0);
+ assert.equal(core.select(data,{query:'존재하지않는검색어'},site).length,0);
+});
+check('Future subject, collection, media kind; no curriculum required',()=>{
+ const art={...structuredClone(data[0]),id:'test-ai-film',collection:'future-film',kind:'AI 영상',title:'실험용 창작 기록',subjects:[],grades:[],semester:null,units:[],curriculum:null,curriculumLabel:null,tags:['창작'],aliases:[],description:'테스트용 데이터'};
+ const language={...structuredClone(art),id:'test-language',collection:'classroom',subjects:['국어','음악'],kind:'교사용 도구'};
+ const fixture=[...data,art,language];
+ assert.equal(core.select(fixture,{query:'AI 영상'},site)[0].id,'test-ai-film');
+ assert.equal(core.select(fixture,{subject:'국어'},site)[0].id,'test-language');
+ assert.ok(core.facets(fixture,site).collection.some(f=>f.value==='future-film'));
+ assert.equal(core.facets(fixture,site).subject.find(f=>f.value==='음악').count,1);
+ assert.equal(core.select(fixture,{collection:'future-film'},site).length,1);
+});
+check('private/unlisted/draft and archived items excluded everywhere',()=>{
+ const hidden=['private','unlisted','draft'].map((visibility,i)=>({...data[0],id:'hidden-'+i,visibility}));
+ hidden.push({...data[0],id:'archived',status:'archived'});
+ assert.equal(core.publicItems([...data,...hidden]).length,23);
+ assert.equal(core.select(hidden,{query:''},site).length,0);
+ assert.equal(core.facets(hidden,site).collection.length,0);
+ assert.equal(core.related(data[0],hidden).length,0);
+});
+check('Unverified awards and dates do not become badges or NEW',()=>{
+ assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-body')).length,0);
+ assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-earthmotion')).length,1);
+ assert.equal(core.updates(data).length,0);assert.ok(data.every(t=>!core.isNew(t)));
+ assert.equal(core.updates([{...data[0],createdAt:'2099-01-01'}],new Date('2026-12-12')).length,0);
+});
+check('Analytics allowlist rejects raw search, URLs and personal fields; one send per call',()=>{
+ const sent=[],observed=[];const a=analytics.create({ids:['math-angle'],resources:['quiz'],videoIds:['outZHPRVB04'],filterValues:['수학'],send:(...v)=>sent.push(v),onEvent:e=>observed.push(e)});
+ a.emit('program_open',{content_id:'math-angle',placement:'detail',student_name:'SYNTHETIC_SECRET',url:'https://example.com/?secret=test'});
+ a.emit('search_use',{result_count:1,search_term:'SYNTHETIC_SECRET'});
+ a.emit('filter_change',{filter_type:'subject',filter_value:'수학',result_count:12});
+ assert.equal(sent.length,3);assert.equal(observed.length,3);assert.ok(!JSON.stringify(sent).includes('SECRET'));
+ assert.deepEqual(sent[0],['program_open',{content_id:'math-angle',placement:'detail'}]);
+ assert.equal(a.emit('unknown_event',{}),false);assert.equal(sent.length,3);
+ const local=analytics.create({ids:[],resources:[],videoIds:[],filterValues:[],local:true,send:()=>{throw Error('Local should not transmit');},onEvent:e=>observed.push(e)});
+ local.emit('search_use',{result_count:0});assert.equal(observed.at(-1).mode,'local-only');
+});
+check('GA bootstrap uses same ID once, suppresses local hits, removes sensitive query',()=>{
+ const source=fs.readFileSync(require.resolve('../assets/analytics-init.js'),'utf8');
+ function run(href){const win={};const ctx={window:win,location:new URL(href),history:{state:null,replaceState:(a,b,path)=>{ctx.path=path;}},document:{referrer:'https://example.com/path?private=example'},URL,Date};
+  Object.defineProperty(ctx,'gtag',{get:()=>win.gtag});vm.runInNewContext(source,ctx);return {ctx,calls:win.dataLayer.map(a=>Array.from(a))};}
+ const local=run('http://127.0.0.1:8765/?student=SYNTHETIC_SECRET#work=math-angle');
+ assert.equal(local.ctx.window['ga-disable-G-DC7N6KQBG0'],true);assert.equal(local.calls.filter(c=>c[0]==='event').length,0);
+ const prod=run('https://kkankong32-alt.github.io/DigitalArchive/?utm_source=instagram&student=SYNTHETIC_SECRET');
+ assert.equal(prod.calls.filter(c=>c[0]==='config').length,1);assert.equal(prod.calls.filter(c=>c[0]==='event'&&c[1]==='page_view').length,1);
+ assert.equal(prod.calls.find(c=>c[0]==='config')[1],'G-DC7N6KQBG0');assert.ok(!JSON.stringify(prod.calls).includes('SECRET'));
+ assert.equal(prod.ctx.path,'/DigitalArchive/');
+});
+console.log(JSON.stringify({result:'PASS',checks}));

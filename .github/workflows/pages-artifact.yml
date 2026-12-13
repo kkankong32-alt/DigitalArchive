@@ -1,0 +1,57 @@
+name: Publish approved archive artifact
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_public_deployment:
+        description: 'User has explicitly approved this public release'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: archive-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ inputs.confirm_public_deployment && vars.ARCHIVE_LAUNCH_READY == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: python -m pip install Pillow==12.3.0
+      - run: node --test tests/core.test.cjs tests/meta-client.test.mjs tests/meta-oauth.test.mjs tests/final-release.test.mjs tests/community-photos.test.mjs tests/integration-recovery.test.mjs
+      - run: python scripts/check_regression.py --portable
+      - run: python scripts/build_release.py --live
+        env:
+          ARCHIVE_LAUNCH_READY: ${{ vars.ARCHIVE_LAUNCH_READY }}
+          ARCHIVE_SUPABASE_URL: ${{ vars.ARCHIVE_SUPABASE_URL }}
+          ARCHIVE_PUBLISHABLE_KEY: ${{ vars.ARCHIVE_PUBLISHABLE_KEY }}
+          ARCHIVE_TURNSTILE_SITE_KEY: ${{ vars.ARCHIVE_TURNSTILE_SITE_KEY }}
+          ARCHIVE_META_OAUTH_READY: ${{ vars.ARCHIVE_META_OAUTH_READY }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish exact approved artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

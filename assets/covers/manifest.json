@@ -1,0 +1,458 @@
+{
+  "sci-body": {
+    "original": "omniscient-body-view.webp",
+    "originalBytes": 156948,
+    "originalSha256": "22138534f76bb426649cb8da98a453e20438c0c779aa625035e2848a5ee02732",
+    "variants": [
+      {
+        "src": "assets/covers/sci-body-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 43044
+      },
+      {
+        "src": "assets/covers/sci-body-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 96434
+      }
+    ]
+  },
+  "math-linegraph": {
+    "original": "linegraph.png",
+    "originalBytes": 2048459,
+    "originalSha256": "0996ac7ae8ffacdf10ad039188d9cb34c417a67e9034b209b1f369749f24be66",
+    "variants": [
+      {
+        "src": "assets/covers/math-linegraph-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 71032
+      },
+      {
+        "src": "assets/covers/math-linegraph-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 177834
+      }
+    ]
+  },
+  "math-binteumeopsi": {
+    "original": "binteumeopsi.png",
+    "originalBytes": 2335196,
+    "originalSha256": "c6821d313bde54148f6f2971406c21dc611c9fca48303d7c517b6ce22e25eb8f",
+    "variants": [
+      {
+        "src": "assets/covers/math-binteumeopsi-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 78562
+      },
+      {
+        "src": "assets/covers/math-binteumeopsi-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 196216
+      }
+    ]
+  },
+  "sci-gas-lab": {
+    "original": "gas-lab-escape.png",
+    "originalBytes": 2253685,
+    "originalSha256": "f28ee89fb5634ec6eb4db1c757405c675889e6843b2c7341fffab6c70d918815",
+    "variants": [
+      {
+        "src": "assets/covers/sci-gas-lab-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 75418
+      },
+      {
+        "src": "assets/covers/sci-gas-lab-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 201776
+      }
+    ]
+  },
+  "math-square-exit": {
+    "original": "square-exit-8.png",
+    "originalBytes": 2257907,
+    "originalSha256": "04340f59ff7867c4cdf3878d3a7c108a9413674f7d088057799e30716297ced9",
+    "variants": [
+      {
+        "src": "assets/covers/math-square-exit-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 76746
+      },
+      {
+        "src": "assets/covers/math-square-exit-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 212608
+      }
+    ]
+  },
+  "math-fraction-cafe": {
+    "original": "fraction-cafe.png",
+    "originalBytes": 2365763,
+    "originalSha256": "d0678d6cb827a105954c1570fe973b23ec3a3ff5e5eadbe88ed9ab559a50c084",
+    "variants": [
+      {
+        "src": "assets/covers/math-fraction-cafe-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 80292
+      },
+      {
+        "src": "assets/covers/math-fraction-cafe-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 220556
+      }
+    ]
+  },
+  "math-triangle-art": {
+    "original": "triangle-art-studio.png",
+    "originalBytes": 8154596,
+    "originalSha256": "6330cfeaa34b1fae920fe831053e3e359c55924ec06445bb8849273d5bac3618",
+    "variants": [
+      {
+        "src": "assets/covers/math-triangle-art-640.webp",
+        "width": 640,
+        "height": 361,
+        "bytes": 86040
+      },
+      {
+        "src": "assets/covers/math-triangle-art-1280.webp",
+        "width": 1280,
+        "height": 722,
+        "bytes": 220624
+      }
+    ]
+  },
+  "math-ruler-island": {
+    "original": "ruler-island.png",
+    "originalBytes": 2625106,
+    "originalSha256": "0273201618777842fd56584417cfe9ab27f53a58583f64317ed67846e25c3b55",
+    "variants": [
+      {
+        "src": "assets/covers/math-ruler-island-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 104070
+      },
+      {
+        "src": "assets/covers/math-ruler-island-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 303878
+      }
+    ]
+  },
+  "sci-food-chain": {
+    "original": "food-chain.png",
+    "originalBytes": 232420,
+    "originalSha256": "fc93a520c08434f51b84f078290edc84c1503591f645dfb5785bc1d0b7316c63",
+    "variants": [
+      {
+        "src": "assets/covers/sci-food-chain-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 93508
+      },
+      {
+        "src": "assets/covers/sci-food-chain-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 235190
+      }
+    ]
+  },
+  "math-patterncraft": {
+    "original": "image12.png",
+    "originalBytes": 2297176,
+    "originalSha256": "a1d18ff744f50cddf82e7d54c65011c44ae734e451d974db48049edb42d72724",
+    "variants": [
+      {
+        "src": "assets/covers/math-patterncraft-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 91788
+      },
+      {
+        "src": "assets/covers/math-patterncraft-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 248336
+      }
+    ]
+  },
+  "math-angle": {
+    "original": "image01.png",
+    "originalBytes": 2694486,
+    "originalSha256": "ddeb346a1d6b64ee2c934fdef56b3dc5b5d57711cfa8bf8531e1462a918d55a9",
+    "variants": [
+      {
+        "src": "assets/covers/math-angle-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 113408
+      },
+      {
+        "src": "assets/covers/math-angle-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 312800
+      }
+    ]
+  },
+  "math-space": {
+    "original": "image02.png",
+    "originalBytes": 2518738,
+    "originalSha256": "c659cd7b6392d4c62bf476dcace856e1adc033a4b26e4e9f7dac6f550e413da5",
+    "variants": [
+      {
+        "src": "assets/covers/math-space-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 95084
+      },
+      {
+        "src": "assets/covers/math-space-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 258418
+      }
+    ]
+  },
+  "math-shape": {
+    "original": "image05.png",
+    "originalBytes": 1850895,
+    "originalSha256": "a033562003d1b4f959976dd008e1bc62e4173d406dba1a8755c33b95aa006676",
+    "variants": [
+      {
+        "src": "assets/covers/math-shape-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 57374
+      },
+      {
+        "src": "assets/covers/math-shape-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 137438
+      }
+    ]
+  },
+  "math-bargraph": {
+    "original": "image06.png",
+    "originalBytes": 2301579,
+    "originalSha256": "044322dd3868c9dc11defdb944b53a4ccdf3e0b5a4065ca3a8409d7acbfee569",
+    "variants": [
+      {
+        "src": "assets/covers/math-bargraph-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 84444
+      },
+      {
+        "src": "assets/covers/math-bargraph-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 236720
+      }
+    ]
+  },
+  "sci-supermicro": {
+    "original": "image14.png",
+    "originalBytes": 2945354,
+    "originalSha256": "19cc97e22595565b5908e54c303d8b898ed593343710047773b3dee0d5ef0871",
+    "variants": [
+      {
+        "src": "assets/covers/sci-supermicro-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 120914
+      },
+      {
+        "src": "assets/covers/sci-supermicro-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 365164
+      }
+    ]
+  },
+  "sci-magnet": {
+    "original": "image03.png",
+    "originalBytes": 2598577,
+    "originalSha256": "c4594552d91247cd0514a561c08c5fbf8c15756150bac62d3b4c8328067c8e7f",
+    "variants": [
+      {
+        "src": "assets/covers/sci-magnet-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 94170
+      },
+      {
+        "src": "assets/covers/sci-magnet-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 274660
+      }
+    ]
+  },
+  "sci-water": {
+    "original": "image04.png",
+    "originalBytes": 2451223,
+    "originalSha256": "3aede4019fa284d492637496606d740ab390282ca230ecc8b33eca23115b3439",
+    "variants": [
+      {
+        "src": "assets/covers/sci-water-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 104670
+      },
+      {
+        "src": "assets/covers/sci-water-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 269346
+      }
+    ]
+  },
+  "sci-earthquake": {
+    "original": "image08.png",
+    "originalBytes": 2542517,
+    "originalSha256": "c36a299655106e3b05eb06bc6cbbd9afe6ed41cbf41f2ba2f9b0ecb541d74fd6",
+    "variants": [
+      {
+        "src": "assets/covers/sci-earthquake-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 101392
+      },
+      {
+        "src": "assets/covers/sci-earthquake-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 283574
+      }
+    ]
+  },
+  "sci-earthmotion": {
+    "original": "image13.png",
+    "originalBytes": 2438233,
+    "originalSha256": "af694b06abbeb0dd4fdbe512257043b5d54a29a24f8fa11724d4fac3ac2aa19f",
+    "variants": [
+      {
+        "src": "assets/covers/sci-earthmotion-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 88270
+      },
+      {
+        "src": "assets/covers/sci-earthmotion-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 262552
+      }
+    ]
+  },
+  "etc-demonhunter": {
+    "original": "image07.png",
+    "originalBytes": 2857707,
+    "originalSha256": "885505c6e01d997716fec6952715d0c028c8d2a461671113763484186e8001a0",
+    "variants": [
+      {
+        "src": "assets/covers/etc-demonhunter-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 108762
+      },
+      {
+        "src": "assets/covers/etc-demonhunter-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 322598
+      }
+    ]
+  },
+  "soc-busan": {
+    "original": "image10.png",
+    "originalBytes": 2205748,
+    "originalSha256": "08c97d867d27fa0e95bc9798621a8602d11951869fa8037a8cdd62ed10f1c03c",
+    "variants": [
+      {
+        "src": "assets/covers/soc-busan-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 88732
+      },
+      {
+        "src": "assets/covers/soc-busan-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 233392
+      }
+    ]
+  },
+  "soc-gyeongnam": {
+    "original": "image11.png",
+    "originalBytes": 2384618,
+    "originalSha256": "01e56a93326748be336b107a0615c5a3235e892015aa650b6a8964f60dd2e16f",
+    "variants": [
+      {
+        "src": "assets/covers/soc-gyeongnam-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 97864
+      },
+      {
+        "src": "assets/covers/soc-gyeongnam-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 264862
+      }
+    ]
+  },
+  "math-fractioncraft": {
+    "original": "image15.png",
+    "originalBytes": 2498616,
+    "originalSha256": "c1779e38a4716fd41a4ec414ef0d88adbaffbae1944642c96a8ae1665ac7aee3",
+    "variants": [
+      {
+        "src": "assets/covers/math-fractioncraft-640.webp",
+        "width": 640,
+        "height": 400,
+        "bytes": 105164
+      },
+      {
+        "src": "assets/covers/math-fractioncraft-1280.webp",
+        "width": 1280,
+        "height": 801,
+        "bytes": 298650
+      }
+    ]
+  },
+  "hero": {
+    "original": "image09.png",
+    "originalBytes": 1325502,
+    "originalSha256": "381e6ab4340f7aad3d1bd08351dee164e28521a284b63acd3e3e908191502016",
+    "variants": [
+      {
+        "src": "assets/covers/hero-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 30454
+      },
+      {
+        "src": "assets/covers/hero-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 61506
+      }
+    ]
+  }
+}
