@@ -97,6 +97,9 @@ def build():
     index=ROOT/'index.html';text=index.read_text(encoding='utf8')
     meta=metadata(site['title']+' | 딸깍 바이브교실',site['description'],base,base+'assets/social/'+site['featuredIds'][0]+'.jpg')
     text=re.sub(r'<!-- SEO START -->.*?<!-- SEO END -->','<!-- SEO START -->\n'+meta+'\n<!-- SEO END -->',text,flags=re.S)
+    revision=hashlib.sha256((ROOT/'assets/catalog.js').read_bytes()).hexdigest()[:12]
+    text=re.sub(r'assets/catalog\.js(?:\?v=[^"\s]+)?', 'assets/catalog.js?v='+revision, text)
+    text=re.sub(r'(<strong id="content-total">)\d+', lambda m:m[1]+str(len(items)), text)
     index.write_text(text,encoding='utf8')
     sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+esc(base+p)+'</loc></url>' for p in ['']+paths)+'</urlset>'
     (ROOT/'sitemap.xml').write_text(sitemap,encoding='utf8')

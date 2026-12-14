@@ -10,15 +10,15 @@
       "100 to the future"
     ],
     "thumbnail": {
-      "original": "100ttf-cover.jpg",
+      "original": "100ttf-adventure-cover.jpg",
       "variants": [
         {
-          "src": "assets/covers/sci-100ttf-640.webp",
+          "src": "assets/covers/sci-100ttf-adventure-640.webp",
           "width": 640,
           "height": 360
         },
         {
-          "src": "assets/covers/sci-100ttf-1280.webp",
+          "src": "assets/covers/sci-100ttf-adventure-1280.webp",
           "width": 1280,
           "height": 720
         }
