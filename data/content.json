@@ -1,5 +1,120 @@
 [
   {
+    "id": "sci-100ttf",
+    "title": "100 투 더 퓨처",
+    "subtitle": null,
+    "description": "2026년과 2126년을 오가며 폭염과 큰비로 달라진 마을을 탐구하는 시간여행 게임입니다. 미래에서 단서를 찾고 현재의 나무 심기·빗물 시설·돌봄 약속을 바꾸며 결과를 비교해 보세요. 가상 마을의 비교 실험으로, 실제 미래나 침수 깊이를 예측하는 프로그램은 아닙니다.",
+    "aliases": [
+      "100투더퓨처",
+      "100 투더 퓨처",
+      "100 to the future"
+    ],
+    "thumbnail": {
+      "original": "100ttf-cover.jpg",
+      "variants": [
+        {
+          "src": "assets/covers/sci-100ttf-640.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/covers/sci-100ttf-1280.webp",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    "collection": "classroom",
+    "kind": "기후변화 탐구 게임",
+    "tags": [
+      "기후변화",
+      "환경",
+      "시간여행"
+    ],
+    "subjects": [
+      "과학"
+    ],
+    "grades": [
+      4
+    ],
+    "semester": 2,
+    "units": [
+      {
+        "number": 4,
+        "name": "기후변화와 우리 생활"
+      }
+    ],
+    "curriculum": {
+      "grade": 4,
+      "semester": 2,
+      "unitNumber": 4,
+      "unitName": "기후변화와 우리 생활"
+    },
+    "curriculumLabel": "과학 4학년 2학기 4단원 · 기후변화와 우리 생활",
+    "audience": [],
+    "learningGoals": [
+      "기후변화가 생활에 미치는 영향을 폭염과 큰비 사례로 설명하기",
+      "마을의 선택과 지속적인 관리가 미래에 미치는 영향 비교하기",
+      "기후변화 적응과 완화를 구분하고 생활 속 실천 이야기하기"
+    ],
+    "recommendedTime": null,
+    "devices": [
+      "컴퓨터",
+      "태블릿",
+      "전자칠판"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    },
+    "usageGuide": [
+      "입장퀴즈로 단원 개념을 확인합니다.",
+      "미래의 문제를 관찰하고 단서를 모은 뒤 현재의 마을을 바꿉니다.",
+      "미래로 돌아가 결과를 확인하고 모둠별 선택과 엔딩을 비교합니다."
+    ],
+    "expectedOutcome": null,
+    "features": [
+      "2026년과 2126년 시간여행",
+      "더위·빗물·돌봄 약속을 탐구하는 3개 장",
+      "선택에 따른 엔딩과 미래 엽서 수집",
+      "시작 화면의 교사용 메뉴에서 원하는 장부터 진행"
+    ],
+    "intent": "현재의 선택뿐 아니라 함께 돌보는 지속적인 실천이 미래 환경에 미치는 영향을 탐구합니다.",
+    "resources": [
+      {
+        "id": "sci-100ttf-quiz",
+        "title": "미래로 가는 입장퀴즈",
+        "type": "quiz",
+        "url": "https://kkankong32-alt.github.io/100ttf/quiz/",
+        "format": null,
+        "fileSize": null,
+        "version": null,
+        "loginRequired": false,
+        "license": null,
+        "source": null,
+        "verifiedAt": "2026-12-14",
+        "verificationNote": null
+      }
+    ],
+    "videos": [],
+    "awards": [],
+    "creator": null,
+    "contributors": [],
+    "ownership": null,
+    "createdAt": null,
+    "updatedAt": "2026-12-14",
+    "verifiedAt": "2026-12-14",
+    "visibility": "public",
+    "status": "published",
+    "gameUrl": "https://kkankong32-alt.github.io/100ttf/",
+    "actionLabel": "시간여행 시작하기",
+    "provenance": {
+      "phase1Category": "science",
+      "phase1New": true,
+      "deviceSource": "프로그램 안내의 PC·태블릿 지원 및 사용자 공통 전자칠판 지침"
+    }
+  },
+  {
     "id": "sci-body",
     "title": "전지적 몸속시점",
     "subtitle": null,

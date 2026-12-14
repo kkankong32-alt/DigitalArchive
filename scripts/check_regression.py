@@ -5,9 +5,12 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf8'))
 old=read('tests/fixtures/phase1.json');new=read('data/content.json');site=read('data/site.json')
-assert len(new)==23 and [t['id'] for t in new]==[t['id'] for t in old['TOOLS']]
+old_ids=[t['id'] for t in old['TOOLS']]
+assert len(new)==24 and len({t['id'] for t in new})==24
+assert [t['id'] for t in new if t['id'] in old_ids]==old_ids
+existing=[t for t in new if t['id'] in old_ids]
 manifest=read('assets/covers/manifest.json')
-for a,b in zip(old['TOOLS'],new):
+for a,b in zip(old['TOOLS'],existing):
  for key in ['id','title','kind','gameUrl','actionLabel','aliases']:assert a.get(key,[])==b.get(key,[]),(a['id'],key)
  assert a['desc']==b['description'] and a['subject']==b['curriculumLabel'] and a['curriculum']==b['curriculum']
  assert a['img']==b['thumbnail']['original'] and a['cover']['variants']==b['thumbnail']['variants']

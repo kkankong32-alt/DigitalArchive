@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm');
 const core=require('../assets/archive-core.js'),analytics=require('../assets/analytics.js');
 const data=require('../data/content.json'),site=require('../data/site.json');
 let checks=0;function check(name,fn){fn();checks++;console.log('PASS '+name);}
-check('23 public works, stable distinct IDs',()=>{assert.equal(core.publicItems(data).length,23);assert.equal(new Set(data.map(t=>t.id)).size,23);});
+check('24 public works, stable distinct IDs',()=>{assert.equal(core.publicItems(data).length,24);assert.equal(new Set(data.map(t=>t.id)).size,24);});
 check('Search: grade-semester, whitespace, alias, resource tag',()=>{
  assert.deepEqual(core.select(data,{query:'4-2 분수'},site).map(t=>t.id),['math-fraction-cafe']);
  assert.deepEqual(core.select(data,{query:'각 잡아라'},site).map(t=>t.id),['math-angle']);
@@ -24,7 +24,7 @@ check('Future subject, collection, media kind; no curriculum required',()=>{
 check('private/unlisted/draft and archived items excluded everywhere',()=>{
  const hidden=['private','unlisted','draft'].map((visibility,i)=>({...data[0],id:'hidden-'+i,visibility}));
  hidden.push({...data[0],id:'archived',status:'archived'});
- assert.equal(core.publicItems([...data,...hidden]).length,23);
+ assert.equal(core.publicItems([...data,...hidden]).length,24);
  assert.equal(core.select(hidden,{query:''},site).length,0);
  assert.equal(core.facets(hidden,site).collection.length,0);
  assert.equal(core.related(data[0],hidden).length,0);
@@ -32,7 +32,7 @@ check('private/unlisted/draft and archived items excluded everywhere',()=>{
 check('Unverified awards and dates do not become badges or NEW',()=>{
  assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-body')).length,0);
  assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-earthmotion')).length,1);
- assert.equal(core.updates(data).length,0);assert.ok(data.every(t=>!core.isNew(t)));
+ assert.deepEqual(core.updates(data,new Date('2026-12-15')).map(t=>t.item.id),['sci-100ttf']);assert.ok(data.filter(t=>t.id!=='sci-100ttf').every(t=>!core.isNew(t)));
  assert.equal(core.updates([{...data[0],createdAt:'2099-01-01'}],new Date('2026-12-12')).length,0);
 });
 check('Analytics allowlist rejects raw search, URLs and personal fields; one send per call',()=>{
@@ -58,3 +58,4 @@ check('GA bootstrap uses same ID once, suppresses local hits, removes sensitive 
  assert.equal(prod.ctx.path,'/DigitalArchive/');
 });
 console.log(JSON.stringify({result:'PASS',checks}));
+

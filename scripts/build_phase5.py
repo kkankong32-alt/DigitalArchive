@@ -39,6 +39,6 @@ def build():
  for name in sorted(set(names)):
   target=dest/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(R/name,target)
  expected=set(names);actual={p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()};assert actual==expected,(actual-expected,expected-actual)
- result={'path':str(dest),'files':len(actual),'workPages':23,'communityDefaultOff':True}
+ result={'path':str(dest),'files':len(actual),'workPages':len(build_catalog.read('data/content.json')),'communityDefaultOff':True}
  (O/'phase5-build.json').write_text(json.dumps(result,indent=2),encoding='utf8');print(json.dumps(result))
 if __name__=='__main__':build()

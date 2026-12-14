@@ -21,7 +21,7 @@ def verify(dest,names):
    text=p.read_text(encoding='utf8')
    assert not re.search(r'sb_secret_[\w-]+|GOCSPX-[\w-]+|-----BEGIN .*PRIVATE KEY-----|eyJ[\w-]{20,}\.[\w-]{20,}\.',text),('secret-like content',p.name)
    assert not any(term in text for term in ['SUPABASE_SERVICE_ROLE_KEY','TURNSTILE_SECRET_KEY','META_APP_SECRET','INSTAGRAM_APP_SECRET','THREADS_APP_SECRET']),p.name
- assert len(list((dest/'works').glob('*/index.html')))==23
+ assert len(list((dest/'works').glob('*/index.html')))==len(json.loads((R/'data/content.json').read_text(encoding='utf8')))
  return {n:hashlib.sha256((dest/n).read_bytes()).hexdigest() for n in sorted(names)}
 
 def build(live=False):
@@ -38,7 +38,7 @@ def build(live=False):
  hashes=verify(dest,names);bundle=O/'DigitalArchive-release-review.zip'
  with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED) as z:
   for name in sorted(names):z.write(dest/name,name)
- result={'mode':'live-ready' if live else 'review-services-disabled','path':str(dest),'publicFiles':len(names),'works':23,'internalFilesExcluded':True,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest(),'files':hashes}
+ result={'mode':'live-ready' if live else 'review-services-disabled','path':str(dest),'publicFiles':len(names),'works':len(json.loads((R/'data/content.json').read_text(encoding='utf8'))),'internalFilesExcluded':True,'sha256':hashlib.sha256(bundle.read_bytes()).hexdigest(),'files':hashes}
  (O/'release-manifest.json').write_text(json.dumps(result,indent=2),encoding='utf8')
  print(json.dumps({k:v for k,v in result.items() if k!='files'}))
 if __name__=='__main__':
