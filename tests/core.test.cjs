@@ -44,6 +44,14 @@ check('private/unlisted/draft and archived items excluded everywhere',()=>{
  assert.equal(core.facets(hidden,site).collection.length,0);
  assert.equal(core.related(data[0],hidden).length,0);
 });
+check('Profile features Earth, Digital Demon Hunters and Body, keeping Triangle in the catalog',()=>{
+ const html=fs.readFileSync('about/index.html','utf8');
+ const projects=html.split('<h2>대표 프로젝트</h2>')[1].split('</section>')[0];
+ const ids=[...projects.matchAll(/href="\.\.\/works\/([a-z-]+)\/"/g)].map(match=>match[1]);
+ assert.deepEqual(ids,['sci-earthmotion','etc-demonhunter','sci-body']);
+ for(const id of ids)assert.ok(projects.includes(data.find(w=>w.id===id).thumbnail.variants[0].src));
+ assert.ok(core.publicItems(data).some(w=>w.id==='math-triangle-art'));
+});
 check('Whale award is creator-confirmed and shown on both public static pages',()=>{
  const body=data.find(t=>t.id==='sci-body');
  const label='네이버웨일 바이브코딩 공모전 특별상';

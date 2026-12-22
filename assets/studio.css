@@ -52,12 +52,14 @@
 .scene-art img{object-position:65% 42%}
 .scene-art span.art{width:69%;height:auto;aspect-ratio:16/9;mask-image:linear-gradient(90deg,transparent,#000 36%)}
 .scene-1{background:#1b1513}.scene-2{background:#070e17}
-.scene-3{background:#302319}.scene-4{background:#08191a}
+.scene-4{background:#08191a}
+.scene[data-work="etc-demonhunter"]{background:#100d2c}
+.scene[data-work="sci-body"]{background:#031328}
 .scene:not(.scene-0) .scene-art:after{background:linear-gradient(90deg,#0003 0%,#02091040 43%,transparent 72%),linear-gradient(0deg,#02090dbb,transparent 29%)}
 .scene-copy{position:relative;max-width:62%}
 .scene-label{font-size:15px;letter-spacing:0;font-weight:750;color:var(--gold)}
 .scene h2{font:815 clamp(45px,4.1vw,75px)/1.24 Pre,sans-serif;letter-spacing:-.064em;margin:10px 0 12px;text-shadow:0 2px 22px #0003}
-.scene-1 h2,.scene-3 h2{font-size:clamp(36px,3.05vw,62px)}
+.scene-1 h2,.scene[data-work="etc-demonhunter"] h2{font-size:clamp(36px,3.05vw,62px)}
 .scene-copy p{font:540 clamp(16px,1.19vw,21px)/1.6 Pre;letter-spacing:-.02em;color:#f1f3ef;text-shadow:0 2px 4px #0008;max-width:26em;text-wrap:balance}
 .scene .actions{margin-top:25px;gap:10px}
 .scene .btn,.scene-run{font-size:16px;font-weight:750;min-height:47px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -154,7 +156,7 @@
  .detailbody section{scroll-margin-top:86px}
 }
 @media(min-width:751px) and (max-width:1000px){
- .hybrid .discover .tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:15px}
+ .hybrid .discover .tiles{gap:15px}
  .hybrid .tile h3{font-size:17px}
 }
 @media(max-width:750px){
@@ -171,7 +173,7 @@
  .hybrid .scene-art:after{content:none}.hybrid .scene-art img{object-position:76% 46%}.hybrid .scene-art span.art{width:100%;min-width:0;mask-image:none;align-self:start}
  .hybrid .scene-copy{max-width:none;width:100%}.scene-label{font-size:13px;color:#ffe0a3;text-shadow:0 1px 6px #051213}
  .hybrid .scene h2{font-size:clamp(29px,8vw,40px);margin:7px 0 8px;line-height:1.3}
- .hybrid .scene-1 h2,.hybrid .scene-3 h2{font-size:clamp(24px,6.9vw,34px)}
+ .hybrid .scene-1 h2,.hybrid .scene[data-work="etc-demonhunter"] h2{font-size:clamp(24px,6.9vw,34px)}
  .scene-copy p{font-size:15px;max-width:23em;line-height:1.5;text-wrap:pretty}
  .scene .actions{justify-content:space-between;gap:6px;margin-top:16px}.scene .btn,.scene-run{font-size:14px;min-height:44px;gap:5px;padding:8px 6px;letter-spacing:-.04em;flex:1;white-space:nowrap}
  .scene .actions svg{width:16px}
@@ -211,13 +213,13 @@
 @media(min-width:751px) and (max-width:1199px){
  .hybrid .scene .scene-run{background:#06141185;border-radius:7px}
  .hybrid .scene-copy p{min-height:3.2em;max-width:21em}
- .hybrid .scene-3 .scene-art:after{background:linear-gradient(90deg,#150e0b30,#170f0c88 46%,transparent 67%)}
+
 }
 @media(max-width:750px){
  .hybrid .scene .scene-art{mask-image:linear-gradient(0deg,transparent 4%,#0003 17%,#000 42%)}
  .hybrid .scene{padding-top:clamp(143px,44vw,270px)}
  .hybrid .scene-copy p{min-height:3em;text-wrap:balance}
- .hybrid .scene-1 .scene-label,.hybrid .scene-3 .scene-label{color:#fff0cd}
+ .hybrid .scene-1 .scene-label,.hybrid .scene[data-work="etc-demonhunter"] .scene-label{color:#fff0cd}
  .hybrid .scene-label{font-weight:780}
  .hybrid .scene .scene-copy h2{margin-top:6px}
  .hybrid .scene .controls button{width:44px;min-height:44px}
@@ -267,3 +269,18 @@
 .hybrid .indischool small{color:var(--soft);font-size:13px;font-weight:650;display:block;margin:0}
 @media(max-width:1199px){.hybrid .logo img{width:39px}}
 @media(max-width:640px){.hybrid .logo img{width:36px}.indischool .more{font-size:14px;min-height:44px}.hybrid .indischool small{width:100%;margin-left:2px}}
+/* Keep the subjects of the two illustrated game covers clear of the live heading. */
+@media(min-width:751px){
+ .scene[data-work="sci-body"] .scene-art img{width:100%;object-position:60% top;mask-image:linear-gradient(90deg,transparent 56%,#000 69%)}
+ .scene[data-work="etc-demonhunter"] .scene-art img{width:69%;height:155%;transform:translateY(-14%);object-position:52% 56%;mask-image:linear-gradient(90deg,transparent 5%,#000 52%)}
+ .hybrid .scene[data-work="etc-demonhunter"] .scene-art:after{background:linear-gradient(90deg,#100d2c 12%,#100d2c9e 47%,transparent 74%),linear-gradient(0deg,#100d2c 1%,#100d2cee 9%,transparent 32%),linear-gradient(180deg,#100d2cbb,transparent 7%)}
+ .hybrid .discover #also{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .hybrid #also h3{font-size:clamp(16px,1.26vw,19px);text-wrap:balance}
+ .hybrid #also .tiny{font-size:clamp(12px,1vw,14px);line-height:1.5}
+}
+@media(max-width:750px){
+ .hybrid .scene[data-work="etc-demonhunter"] .scene-art img{height:150%;transform:translateY(-14%);object-position:50% 56%}
+ .hybrid .scene[data-work="sci-body"] .scene-art img{width:165%;max-width:none;flex:none;object-position:80% top;mask-image:linear-gradient(90deg,transparent 55%,#000 64%)}
+ .hybrid #also .tile:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+ .hybrid #also .tile:last-child:nth-child(odd) .tileinfo{padding-top:0}
+}

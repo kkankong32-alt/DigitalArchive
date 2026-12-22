@@ -43,7 +43,10 @@ function trackSearch(){
 }
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const core=ArchiveCore,by=id=>works.find(t=>t.id===id),future=by('sci-100ttf'),robot=by('etc-robot-repair'),earth=by('sci-earthmotion'),bird=by('math-triangle-art'),exit=by('math-square-exit')
-const picks=[robot,earth,bird,exit],slides=[future,robot,earth,bird,exit],subjects=['수학','과학','사회','창의적 체험활동']
+const bodyView=by('sci-body'),hunters=by('etc-demonhunter')
+// Illustration indices match the four quadrants of works.webp, independent of the home lineup.
+const illustrated=[robot,earth,bird,exit],exhibits=[future,...illustrated]
+const slides=[future,robot,earth,hunters,exit,bodyView],subjects=['수학','과학','사회','창의적 체험활동']
 const route=(t=future)=>'#work/'+t.id, prep=(t=future)=>'#prepare/'+t.id,share=t=>site.publicBaseUrl+'works/'+t.id+'/',feed=new URL('community/',location.href).href,profile='https://www.teacherville.co.kr/ssam/teacher/view.edu?teacherSeq=89'
 const icons={search:'M20 20l-4.8-4.8 M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0',arrow:'M3 12h17m-7-7 7 7-7 7',out:'M5 19 19 5M6 5h13v13',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',close:'M5 5l14 14M19 5 5 19',menu:'M3 5h18M3 12h18M3 19h18',play:'M6 3.8v16.4L20 12Z',book:'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',video:'M2 5h20v14H2zM10 9v6l5-3z',chat:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',user:'M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',qr:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zm6 0v6h-6',copy:'M8 8h12v13H8zM4 16V3h12',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',file:'M5 2h10l4 4v16H5zM9 11h6M9 15h6',check:'M4 12l5 5 11-11',star:'M12 2l2.6 7 7.4 3-7.4 2.7L12 22l-2.8-7.3L2 12l7.2-3z',folder:'M2 5h7l2 3h11l-2 12H2Z'}
 function ic(k,s=19){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="${k==='play'?'currentColor':'none'}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`}
@@ -54,7 +57,7 @@ const search=(q='',hint='작품명, 교과, 단원으로 검색')=>`<form class=
 const obj=i=>`<i class="obj o${i}" aria-hidden="true"></i>`
 const short=t=>t===earth?'전지적 지구 시점':t===bird?'삼각형, 예술을 그리다':t.title
 const meta=t=>[t.subjects[0]==='창의적 체험활동'?'창체':t.subjects[0],t.grades.length?(t.grades.length>1?t.grades[0]+'~'+t.grades.at(-1):t.grades[0])+'학년':'',t.semester?t.semester+'학기':''].filter(Boolean).join(' · ')
-const art=t=>picks.includes(t)?`<span role="img" aria-label="${esc(t.title)} 전시 일러스트" class="art p${picks.indexOf(t)}"></span>`:`<img class="art" src="${t===future?'assets/studio/future.webp':t.thumbnail.variants[0].src}" alt="${esc(t.title)} 표지" loading="${t===future?'eager':'lazy'}">`
+const art=(t,hero=false)=>illustrated.includes(t)?`<span role="img" aria-label="${esc(t.title)} 전시 일러스트" class="art p${illustrated.indexOf(t)}"></span>`:`<img class="art" src="${t===future?'assets/studio/future.webp':t.thumbnail.variants[hero?1:0].src}" alt="${esc(t.title)} 표지" loading="${hero||t===future?'eager':'lazy'}">`
 const label=(str)=>`<span class="eyebrow">${str}</span>`
 const more=(url,title)=>`<a class="more" href="${url}">${title} ${arrow}</a>`
 const headline=(title,url,action)=>`<div class="sectionhead"><h2>${title}</h2>${more(url,action)}</div>`
@@ -89,15 +92,17 @@ const prompts=new Map([
  [future,'오늘 심은 나무 한 그루가 100년 뒤 마을을 어떻게 바꿀까요?'],
  [robot,'친구의 시간표를 마음대로 바꾼 로봇, 무엇을 고쳐야 할까요?'],
  [earth,'우주에서 본 지구의 낮과 밤은 어떻게 다를까요?'],
+ [hunters,'친구의 사진을 허락 없이 올리면 어떤 일이 생길까요?'],
+ [bodyView,'달리기를 하면 왜 숨이 차고 심장이 빨리 뛸까요?'],
  [bird,'삼각형만으로 새의 날갯짓을 그릴 수 있을까요?'],
  [exit,'통로의 사각형에 숨은 이상한 점을 찾을 수 있나요?']
 ])
-const featuredMeta=t=>t===robot?'창체　·　4~6학년　·　AI 윤리':t===earth?'과학　·　6학년 1학기　·　지구의 운동':t.subjects[0]+'　·　'+t.grades[0]+'학년 '+t.semester+'학기　·　'+t.units[0].number+'단원'
+const featuredMeta=t=>t===hunters?'창체　·　디지털 윤리':t===robot?'창체　·　4~6학년　·　AI 윤리':t===earth?'과학　·　6학년 1학기　·　지구의 운동':t.subjects[0]+'　·　'+t.grades[0]+'학년 '+t.semester+'학기　·　'+t.units[0].number+'단원'
 let slide=0
 function feature(){
  const t=slides[slide]
- return `<div class="scene scene-${slide}">
- <a href="${route(t)}" class="scene-art" tabindex="-1" aria-label="${esc(t.title)} 자세히 보기">${art(t)}</a>
+ return `<div class="scene scene-${slide}" data-work="${t.id}">
+ <a href="${route(t)}" class="scene-art" tabindex="-1" aria-label="${esc(t.title)} 자세히 보기">${art(t,true)}</a>
  <div class="scene-copy" aria-live="polite" aria-atomic="true">
  <div class="scene-label">${featuredMeta(t)}</div>
  <h2><a href="${route(t)}">${esc(short(t))}</a></h2><p>${prompts.get(t)}</p>
@@ -164,7 +169,7 @@ function renderResults(){
  const match=s=>state.q.trim().split(/\s+/).every(q=>core.normalize(s).includes(core.normalize(q)))
  if(vid)list=VIDEOS.filter(g=>!state.group||g.id===state.group).flatMap(g=>g.videos.filter(v=>match(v.title)).map(v=>({...v,group:g.title.replace(/^[^가-힣0-9A-Za-z]+/u,'')})))
  else {
-  const data=[...new Set([robot,future,earth,bird,exit,...works])].filter(t=>(!state.semester||t.semester==state.semester)&&(!state.type||t.resources.some(r=>r.type===state.type)))
+  const data=[...new Set([robot,future,earth,hunters,exit,bodyView,...works])].filter(t=>(!state.semester||t.semester==state.semester)&&(!state.type||t.resources.some(r=>r.type===state.type)))
   const results=core.select(data,{...state,query:''},site)
   const related=t=>core.matches(t,state.q,site)||match([t.title,meta(t),t.curriculumLabel,...t.units.map(u=>u.name),...t.resources.flatMap(r=>[r.title,...r.files||[],types.find(([id])=>id===r.type)?.[1]])].join(' '))
   list=mat?results.flatMap(t=>t.resources.filter(r=>(!state.type||r.type===state.type)&&related({...t,resources:[r]})).map(r=>({t,r}))).sort((a,b)=>types.findIndex(([k])=>k===a.r.type)-types.findIndex(([k])=>k===b.r.type)):results.filter(related)
@@ -204,7 +209,7 @@ function detail(t,ready){
  const video=t.videos.length?`<section id="classvideo" tabindex="-1"><h2>교사용 활용 영상</h2>${t.videos.map(v=>external(v.url,ic('play',14)+esc(v.title)+' '+out,'videoLink')).join('')}</section>`:''
  const teach=`<aside><div class="pass"><h3>학생용 프로그램</h3><button data-qr="${t.id}" aria-label="학생 QR 크게 보기">${qrImg(t)}</button><button class="btn primary" data-qr="${t.id}">${ic('expand',16)} 전자칠판에 크게 띄우기</button>${copy(t.gameUrl,'학생용 실행 링크 복사')}</div><div class="share"><h3>교사에게 공유</h3>${copy(share(t),'작품 상세 링크 복사')}<small>디지털 아카이브 공개 페이지</small>${navigator.share?`<button class="copy" data-share="${t.id}">공유하기 ${out}</button>`:''}</div></aside>`
  let related=core.related(t,works).slice(0,3)
- return `<div class="container inner work ${ready?'ready':''}"><div class="crumb">${more('#library','작품 전시관')}<span>${esc(t.title)}</span></div><div class="detailhero ${slides.includes(t)?'exhibit':''}"><div>${label(esc(t.curriculumLabel))}<h1>${esc(t.title)}</h1>${award(t)}${question?`<p class="question">${question}</p>`:''}<p class="desc">${esc(t.description)}</p><small>${t.devices.join(' · ')}${t.players?(t.devices.length?'　/　':'')+t.players.min+(t.players.min===t.players.max?'':'~'+t.players.max)+'인':''}</small>${actions}</div><figure>${slides.includes(t)?art(t):`<img src="${t.thumbnail.variants[0].src}" alt="${esc(t.title)} 작품 이미지">`}</figure></div><div class="tabs"><a href="${route(t)}" aria-current="${!ready}">작품 소개</a><a href="${prep(t)}" aria-current="${ready}">수업 준비 모드 ${ic('book',17)}</a></div><div class="detailbody"><div>${ready?`<div class="teaching"><h1>${esc(t.title)}</h1><p>${esc(t.curriculumLabel)}</p><p>${esc(question||t.description)}</p>${actions}<div class="jump">${video?'<button data-jump="classvideo">활용 영상 보기</button>':''}${teachers.length||sheet.length?'<button data-jump="docs">수업 자료 보기</button>':''}</div></div>`:''}${f?'<figure class="title-screen"><img src="assets/studio/game.jpg" alt="100 투 더 퓨처 게임 타이틀 화면"><figcaption>100 투 더 퓨처　/　게임 타이틀</figcaption></figure>':''}${flow.length?process:''}${video}${resources}<section id="detail-community"><h2>교실 활용 후기</h2><p>이 작품으로 진행한 수업과 질문을 함께 나눠 보세요.</p><div class="actions">${external(feed+'?content='+t.id,'후기·사진 보기 '+out,'more')}${external(feed+'?content='+t.id+'&view=write&category=review','후기 남기기 '+out,'more')}</div></section></div>${teach}</div><section class="moreworks">${headline('관련 작품','#library','전시관으로')}<div class="tiles">${related.map(card).join('')}</div></section></div>`
+ return `<div class="container inner work ${ready?'ready':''}"><div class="crumb">${more('#library','작품 전시관')}<span>${esc(t.title)}</span></div><div class="detailhero ${exhibits.includes(t)?'exhibit':''}"><div>${label(esc(t.curriculumLabel))}<h1>${esc(t.title)}</h1>${award(t)}${question?`<p class="question">${question}</p>`:''}<p class="desc">${esc(t.description)}</p><small>${t.devices.join(' · ')}${t.players?(t.devices.length?'　/　':'')+t.players.min+(t.players.min===t.players.max?'':'~'+t.players.max)+'인':''}</small>${actions}</div><figure>${exhibits.includes(t)?art(t):`<img src="${t.thumbnail.variants[0].src}" alt="${esc(t.title)} 작품 이미지">`}</figure></div><div class="tabs"><a href="${route(t)}" aria-current="${!ready}">작품 소개</a><a href="${prep(t)}" aria-current="${ready}">수업 준비 모드 ${ic('book',17)}</a></div><div class="detailbody"><div>${ready?`<div class="teaching"><h1>${esc(t.title)}</h1><p>${esc(t.curriculumLabel)}</p><p>${esc(question||t.description)}</p>${actions}<div class="jump">${video?'<button data-jump="classvideo">활용 영상 보기</button>':''}${teachers.length||sheet.length?'<button data-jump="docs">수업 자료 보기</button>':''}</div></div>`:''}${f?'<figure class="title-screen"><img src="assets/studio/game.jpg" alt="100 투 더 퓨처 게임 타이틀 화면"><figcaption>100 투 더 퓨처　/　게임 타이틀</figcaption></figure>':''}${flow.length?process:''}${video}${resources}<section id="detail-community"><h2>교실 활용 후기</h2><p>이 작품으로 진행한 수업과 질문을 함께 나눠 보세요.</p><div class="actions">${external(feed+'?content='+t.id,'후기·사진 보기 '+out,'more')}${external(feed+'?content='+t.id+'&view=write&category=review','후기 남기기 '+out,'more')}</div></section></div>${teach}</div><section class="moreworks">${headline('관련 작품','#library','전시관으로')}<div class="tiles">${related.map(card).join('')}</div></section></div>`
 }
 
 
