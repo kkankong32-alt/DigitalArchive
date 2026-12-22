@@ -4,7 +4,25 @@ import json,re,html,shutil
 import build_catalog,build_public
 R=Path(__file__).resolve().parents[1];O=R.parents[1]/'outputs';esc=html.escape
 
+def update_profile_awards():
+ # The standalone profile is also accessible from existing shared links.
+ cards=[]
+ for t in build_catalog.read('data/content.json'):
+  for award in t['awards']:
+   official=award['verification']=='verified' and award.get('source')
+   if not official and award['verification']!='creator-confirmed':continue
+   url=f"../works/{t['id']}/"
+   result=(f'<a class="source" href="{esc(award["source"])}" target="_blank" rel="noopener noreferrer">주최기관 공식 결과 보기 ↗</a>' if official else '')
+   cards.append(f'<article><div class="eyebrow"><a href="{url}">{esc(t["title"])}</a></div><h3>{esc(award["label"])}</h3>{result}</article>')
+ path=R/'about/index.html'
+ html=path.read_text(encoding='utf8')
+ block='<section class="profile-section"><h2>프로젝트와 수상</h2><div>'+('<hr>'.join(cards))+'</div></section>'
+ html,count=re.subn(r'<!-- PROFILE AWARDS -->.*?<!-- /PROFILE AWARDS -->',lambda _: '<!-- PROFILE AWARDS -->\n'+block+'\n<!-- /PROFILE AWARDS -->',html,flags=re.S)
+ assert count==1
+ path.write_text(html,encoding='utf8')
+
 def improve_pages():
+ update_profile_awards()
  for t in build_catalog.read('data/content.json'):
   p=R/f"works/{t['id']}/index.html";s=p.read_text(encoding='utf8')
   s=s.replace('</head>', '<link rel="icon" type="image/png" href="../../assets/studio/throin-logo.png"></head>')

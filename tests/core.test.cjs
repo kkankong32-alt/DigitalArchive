@@ -44,7 +44,16 @@ check('private/unlisted/draft and archived items excluded everywhere',()=>{
  assert.equal(core.facets(hidden,site).collection.length,0);
  assert.equal(core.related(data[0],hidden).length,0);
 });
-check('Unverified awards and dates do not become badges or NEW',()=>{
+check('Whale award is creator-confirmed and shown on both public static pages',()=>{
+ const body=data.find(t=>t.id==='sci-body');
+ const label='네이버웨일 바이브코딩 공모전 특별상';
+ const award=body.awards.find(a=>a.label===label);
+ assert.equal(award.verification,'creator-confirmed');
+ for(const path of ['about/index.html','works/sci-body/index.html']){
+  assert.ok(fs.readFileSync(path,'utf8').includes(label),path);
+ }
+});
+check('Official sources and NEW dates remain separately verified',()=>{
  assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-body')).length,0);
  assert.equal(core.verifiedAwards(data.find(t=>t.id==='sci-earthmotion')).length,1);
  assert.deepEqual(core.updates(data,new Date('2026-12-15')).map(t=>t.item.id),['sci-100ttf']);assert.ok(data.filter(t=>t.id!=='sci-100ttf').every(t=>!core.isNew(t)));

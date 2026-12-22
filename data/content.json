@@ -332,7 +332,7 @@
     "awards": [
       {
         "label": "네이버웨일 바이브코딩 공모전 특별상",
-        "verification": "unverified",
+        "verification": "creator-confirmed",
         "source": null
       }
     ],

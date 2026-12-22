@@ -134,7 +134,7 @@ function home(){
  <p>선생님이 교실에서 발견한 질문을 들려주세요. 수업 도구를 함께 만들고, 교사 연수와 공동 연구로 이어 갑니다.</p>
  <div class="actions">${more('#about','소개와 협업') }${more('#community','교실 활용 사례')}</div></div>
  <div class="press"><h3>작품과 소식</h3>
- ${[robot,earth].map(t=>`<a href="${route(t)}"><span><small>${esc(t.awards[0].label)}</small><b>${esc(short(t))}</b></span>${arrow}</a>`).join('')}
+ ${awardWorks.map(t=>`<a href="${route(t)}"><span><small>${publicAwards(t).map(a=>esc(a.label)).join(" · ")}</small><b>${esc(short(t))}</b></span>${arrow}</a>`).join('')}
  ${external('https://www.yes24.com/product/goods/199976981','<span><small>공동 저서　·　길벗</small><b>교실이 달라진다! 선생님을 위한 제미나이 노트북</b></span>'+out)}</div>
  </section></div>`
 }
@@ -181,7 +181,9 @@ function renderResults(){
  }).join('')||'<div class="empty">검색 결과가 없습니다. 학년을 바꾸거나 다른 단어로 찾아보세요.</div>'
  $('[data-load]').hidden=list.length<=limit
 }
-const award=t=>t.awards.filter(a=>['verified','creator-confirmed'].includes(a.verification)).map(a=>a.source?external(a.source,esc(a.label)+' '+out,'more'):`<b>${esc(a.label)}</b>`).join('')
+const publicAwards=t=>t.awards.filter(a=>a.verification==='creator-confirmed'||(a.verification==='verified'&&a.source))
+const awardWorks=works.filter(t=>publicAwards(t).length)
+const award=t=>publicAwards(t).map(a=>a.verification==='verified'?external(a.source,esc(a.label)+' '+out,'more'):`<b>${esc(a.label)}</b>`).join('')
 const quiz=t=>t.resources.find(r=>r.type==='quiz')
 const student=(t,kind)=>kind==='quiz'?quiz(t).url:t.gameUrl
 const qrImg=(t,kind='game')=>`<img class="qrpic" src="assets/qr/${t.id}-${kind}.png" alt="${esc(t.title)} ${kind==='game'?'프로그램':'입장 퀴즈'} QR 코드">`
@@ -208,6 +210,11 @@ function detail(t,ready){
 
 
 
+const projectNotes={
+ 'etc-robot-repair':'일곱 로봇을 고치며 AI의 판단을 살펴봅니다. 교사 연수에서는 수리 과정에서 나온 질문을 AI 윤리 토론으로 연결할 수 있습니다.',
+ 'sci-body':'운동을 하면 왜 숨이 가빠지고 심장이 빨리 뛸까요? 3D 인체 모형을 돌려 보며 폐와 심장이 어떻게 함께 일하는지 살펴봅니다.',
+ 'sci-earthmotion':'지구와 달의 움직임을 직접 조절합니다. 교사 연수에서는 관찰 전 예상과 관찰 후 설명을 비교하는 탐구 수업을 함께 설계할 수 있습니다.'
+}
 function about(){
 return `<div class="container inner bio-page">
 <section class="studio-bio">
@@ -218,10 +225,10 @@ return `<div class="container inner bio-page">
 <div class="actions">${external(profile,'강의·협업 문의 '+out,'btn primary')}${more('#library','작품 둘러보기')}</div></div>
 <figure><img src="assets/studio/studio.webp" alt="펼친 책 위 종이로 만든 학교와 날아오르는 비행기"><figcaption><i>Fig. 01</i>　책 밖으로 날아가는 수업</figcaption></figure>
 </section>
-<section class="experience awards"><h2>프로젝트와 수상</h2><div>${[robot,earth].map(t=>`<article>
+<section class="experience awards"><h2>프로젝트와 수상</h2><div>${awardWorks.map(t=>`<article>
 <a href="${route(t)}" class="portrait">${art(t)}</a>
 <div>${more(route(t),short(t))}<p>${award(t)}</p>
-<p>${t===robot?'일곱 로봇을 고치며 AI의 판단을 살펴봅니다. 교사 연수에서는 수리 과정에서 나온 질문을 AI 윤리 토론으로 연결할 수 있습니다.':'지구와 달의 움직임을 직접 조절합니다. 교사 연수에서는 관찰 전 예상과 관찰 후 설명을 비교하는 탐구 수업을 함께 설계할 수 있습니다.'}</p></div>
+<p>${esc(projectNotes[t.id]||t.description)}</p></div>
 </article>`).join('')}</div></section>
 <section class="experience"><h2>강의와 연수</h2><div><p>2019–2025　부산교육대학교 컴퓨터교육과 강의</p><p>2024　교실혁명 선도교사 양성 연수</p><p>2024–2025　지능형 과학실 담당자 역량 강화 연수</p>${external(profile,'강사 프로필에서 확인 '+out,'more')}</div></section>
 <section class="experience"><h2>출판과 공동 집필</h2><div>${external('https://www.yes24.com/product/goods/199976981','교실이 달라진다! 선생님을 위한 제미나이 노트북 '+out,'more')}<p>김종훈·최일훈 지음　/　길벗　/　2026</p></div></section><section class="experience"><h2>함께 만들고 싶다면</h2><div><p>학교와 교육청의 교사 연수부터 대학 공동 연구, 출판과 에듀테크 콘텐츠 개발까지. 대상과 일정, 함께 풀고 싶은 문제를 알려 주세요.</p>${external(profile,'강사 섭외·협업 제안 '+out,'btn primary')}</div></section></div>`
