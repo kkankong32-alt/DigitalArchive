@@ -3,7 +3,13 @@ const fs=require('node:fs'),vm=require('node:vm');
 const core=require('../assets/archive-core.js'),analytics=require('../assets/analytics.js');
 const data=require('../data/content.json'),site=require('../data/site.json');
 let checks=0;function check(name,fn){fn();checks++;console.log('PASS '+name);}
-check('24 public works, stable distinct IDs',()=>{assert.equal(core.publicItems(data).length,24);assert.equal(new Set(data.map(t=>t.id)).size,24);});
+check('25 public works, stable distinct IDs',()=>{assert.equal(core.publicItems(data).length,25);assert.equal(new Set(data.map(t=>t.id)).size,25);});
+check('Robot repair: classroom search, quiz and preview',()=>{
+ const [robot]=core.select(data,{query:'AI 윤리 수리소',grade:6,subject:'창의적 체험활동'},site);
+ assert.equal(robot.gameUrl,'https://kkankong32-alt.github.io/suspicious-ai-robot-repair/');
+ assert.equal(robot.resources[0].url,'https://kkankong32-alt.github.io/robot-repair-entry-quiz/');
+ assert.equal(robot.videos[0].videoId,'K20Vh3d1dj4');
+});
 check('Search: grade-semester, whitespace, alias, resource tag',()=>{
  assert.deepEqual(core.select(data,{query:'4-2 분수'},site).map(t=>t.id),['math-fraction-cafe']);
  assert.deepEqual(core.select(data,{query:'각 잡아라'},site).map(t=>t.id),['math-angle']);
@@ -24,7 +30,7 @@ check('Future subject, collection, media kind; no curriculum required',()=>{
 check('private/unlisted/draft and archived items excluded everywhere',()=>{
  const hidden=['private','unlisted','draft'].map((visibility,i)=>({...data[0],id:'hidden-'+i,visibility}));
  hidden.push({...data[0],id:'archived',status:'archived'});
- assert.equal(core.publicItems([...data,...hidden]).length,24);
+ assert.equal(core.publicItems([...data,...hidden]).length,25);
  assert.equal(core.select(hidden,{query:''},site).length,0);
  assert.equal(core.facets(hidden,site).collection.length,0);
  assert.equal(core.related(data[0],hidden).length,0);

@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf8'))
 old=read('tests/fixtures/phase1.json');new=read('data/content.json');site=read('data/site.json')
 old_ids=[t['id'] for t in old['TOOLS']]
-assert len(new)==24 and len({t['id'] for t in new})==24
+assert len(new)==25 and len({t['id'] for t in new})==25
 assert [t['id'] for t in new if t['id'] in old_ids]==old_ids
 existing=[t for t in new if t['id'] in old_ids]
 manifest=read('assets/covers/manifest.json')
@@ -44,4 +44,4 @@ else:
 for script in (ROOT/'assets').glob('*.js'):
  r=subprocess.run(['node','--check',str(script)],capture_output=True,text=True)
  assert r.returncode==0,(str(script),r.stderr)
-print(json.dumps({'result':'PASS','works':23,'vod':193,'playlists':2,'originalsUnchanged':len(originals),'phase1AssetsUnchanged':len(preserved)-len(originals),'staticPages':23,'ogImages':23,'allExistingLinksPreserved':True},indent=2))
+print(json.dumps({'result':'PASS','works':len(new),'vod':193,'playlists':2,'originalsUnchanged':len(originals),'phase1AssetsUnchanged':len(preserved)-len(originals),'staticPages':len(new),'ogImages':len(new),'allExistingLinksPreserved':True},indent=2))

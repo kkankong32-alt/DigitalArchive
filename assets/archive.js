@@ -9,14 +9,15 @@ const localPreview=['localhost','127.0.0.1','[::1]',''].includes(location.hostna
 let eventCount=0;
 const eventHistory=[];
 const analytics=ArchiveAnalytics.create({ids:publicWorks.map(t=>t.id),resources:publicWorks.flatMap(t=>t.resources.map(r=>r.id)),
-  videoIds:allVideos.map(v=>videoId(v.url)),filterValues:['',...Object.values(facets).flat().map(f=>f.value),...VIDEOS.map(g=>g.id)],local:localPreview,
+  videoIds:[...allVideos.map(v=>videoId(v.url)),...publicWorks.flatMap(t=>t.videos.map(v=>v.videoId))],filterValues:['',...Object.values(facets).flat().map(f=>f.value),...VIDEOS.map(g=>g.id)],local:localPreview,
   send:(name,params)=>window.gtag?.('event',name,{...params,send_to:SITE.gaId}),
   onEvent:event=>{if(!localPreview)return;eventCount++;eventHistory.push(event);if(eventHistory.length>30)eventHistory.shift();
     $('#analytics-debug').hidden=false;$('#analytics-total').textContent=`${eventCount}개 이벤트 · 외부 전송 없음`;
     $('#analytics-events').textContent=JSON.stringify(eventHistory,null,2);}});
 const coverSource=t=>t.thumbnail.variants.map(v=>`${v.src} ${v.width}w`).join(', ');
+function displayAwards(t){return [...core.verifiedAwards(t),...t.awards.filter(a=>a.verification==='creator-confirmed')];}
 function card(t,placement='library') {
-  const d=t.thumbnail.variants.at(-1), awards=core.verifiedAwards(t);
+  const d=t.thumbnail.variants.at(-1), awards=displayAwards(t);
   return `<button class="card" data-tool="${t.id}" data-placement="${placement}" aria-label="${escapeHTML(t.title)} 상세 보기"><div class="cover"><picture><source type="image/webp" srcset="${coverSource(t)}" sizes="(max-width:640px) 92vw, (max-width:1100px) 44vw, 29vw"><img src="${escapeHTML(t.thumbnail.original)}" alt="${escapeHTML(t.title)}" width="${d.width}" height="${d.height}" loading="lazy" decoding="async"></picture>${core.isNew(t)?'<span class="new">NEW</span>':''}<span class="play" aria-hidden="true">▶</span></div><div class="card-info"><span class="kind">${escapeHTML(t.kind)}</span><h3>${escapeHTML(t.title)}</h3><p>${escapeHTML(t.curriculumLabel||t.subtitle||core.collectionName(t,SITE))}</p>${awards.map(a=>`<span class="award">✦ ${escapeHTML(a.label)}</span>`).join('')}<span class="card-action">체험·자료 보기 <span aria-hidden="true">→</span></span></div></button>`;
 }
 function renderFilters() {
@@ -97,7 +98,7 @@ function openTool(id,{syncUrl=true,placement='library'}={}) {
   currentToolId=id;
   $('#detail-image-source').srcset=coverSource(t);$('#detail-image').src=t.thumbnail.original;$('#detail-image').alt=t.title;
   $('#detail-title').textContent=t.title;$('#detail-subject').textContent=t.curriculumLabel||core.collectionName(t,SITE);$('#detail-desc').textContent=t.description;
-  const awards=core.verifiedAwards(t);$('#detail-award').hidden=!awards.length;$('#detail-award').textContent=awards.map(a=>'✦ '+a.label).join(' · ');
+  const awards=displayAwards(t);$('#detail-award').hidden=!awards.length;$('#detail-award').textContent=awards.map(a=>'✦ '+a.label).join(' · ');
   $('#detail-context').innerHTML=optionalContext(t);
   $('#detail-actions').innerHTML=`<a class="btn primary" href="${escapeHTML(t.gameUrl)}" target="_blank" rel="noopener noreferrer" data-action="program_open" data-content-id="${id}" data-placement="detail">▶ ${escapeHTML(t.actionLabel)}</a>`;
   const activities=t.resources.filter(r=>['quiz','web-worksheet'].includes(r.type));$('#detail-activities').hidden=!activities.length;
@@ -106,7 +107,7 @@ function openTool(id,{syncUrl=true,placement='library'}={}) {
   $('#teacher-empty').hidden=teacher.some(r=>r.type==='download');$('#teacher-empty').textContent=teacher.length?'아래 안내 페이지에서 자료를 확인해 주세요. 직접 다운로드 파일은 아직 연결되지 않았습니다.':'연결된 PPT·PDF·활동지 파일이 없습니다.';
   $('#detail-video-section').hidden=!t.videos.length;
   $('#detail-videos').innerHTML=t.videos.map(v=>`<a class="resource-link" href="${escapeHTML(v.url)}" target="_blank" rel="noopener noreferrer" data-action="video_open" data-content-id="${id}" data-video-id="${v.videoId}" data-placement="detail"><span class="resource-type">${escapeHTML(v.purpose)}</span><span>${escapeHTML(v.title)} ↗</span></a>`).join('');
-  const credits=[t.creator?`<p>제작: ${escapeHTML(t.creator)}</p>`:'',...t.contributors.map(c=>`<p>${escapeHTML(c.name)} · ${escapeHTML(c.role)}</p>`),t.ownership?`<p>${escapeHTML(t.ownership)}</p>`:'',...awards.map(a=>`<a class="resource-link" href="${escapeHTML(a.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(a.label)} · 공식 결과 ↗</a>`)].join('');
+  const credits=[t.creator?`<p>제작: ${escapeHTML(t.creator)}</p>`:'',...t.contributors.map(c=>`<p>${escapeHTML(c.name)} · ${escapeHTML(c.role)}</p>`),t.ownership?`<p>${escapeHTML(t.ownership)}</p>`:'',...awards.filter(a=>a.source).map(a=>`<a class="resource-link" href="${escapeHTML(a.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(a.label)} · 공식 결과 ↗</a>`)].join('');
   $('#detail-credits').hidden=!credits;$('#detail-credits').innerHTML=credits?'<h3>제작·수상 정보</h3>'+credits:'';
   const related=core.related(t,CONTENTS);$('#detail-related').hidden=!related.length;
   $('#related-links').innerHTML=related.map(p=>`<button class="resource-link" data-tool="${p.id}" data-placement="related"><span class="resource-type">${escapeHTML(p.kind)}</span>${escapeHTML(p.title)} →</button>`).join('');

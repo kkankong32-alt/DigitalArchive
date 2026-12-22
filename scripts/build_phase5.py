@@ -16,6 +16,8 @@ def improve_pages():
    values=t.get(key);values=values if isinstance(values,list) else [values] if values else []
    if values:extra+=f'<section><h2>{title}</h2><ul>'+''.join(f'<li>{esc(v)}</li>' for v in values)+'</ul></section>'
   awards=[a for a in t['awards'] if a['verification']=='verified' and a.get('source')]
+  for a in t['awards']:
+   if a['verification']=='creator-confirmed':extra+=f'<section><h2>작품 수상</h2><p>✦ {esc(a["label"])}</p></section>'
   if awards:extra+='<section><h2>작품 수상</h2>'+''.join(f'<p><a href="{esc(a["source"])}" target="_blank" rel="noopener noreferrer">{esc(a["label"])} · 공식 결과 ↗</a></p>' for a in awards)+'</section>'
   s=s.replace('<section id="work-community">','<!-- PHASE5 CONTEXT -->'+extra+'<!-- /PHASE5 CONTEXT --><section id="work-community">')
   # Clearly separate online entry activities from actual teacher files.
