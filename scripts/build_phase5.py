@@ -7,6 +7,7 @@ R=Path(__file__).resolve().parents[1];O=R.parents[1]/'outputs';esc=html.escape
 def improve_pages():
  for t in build_catalog.read('data/content.json'):
   p=R/f"works/{t['id']}/index.html";s=p.read_text(encoding='utf8')
+  s=s.replace('</head>', '<link rel="icon" type="image/png" href="../../assets/studio/throin-logo.png"></head>')
   # Replace a previous generated enhancement, making repeated builds idempotent.
   s=re.sub(r'<!-- PHASE5 CONTEXT -->.*?<!-- /PHASE5 CONTEXT -->','',s,flags=re.S)
   facts=[('교과·단원',t.get('curriculumLabel')),('지원 기기',' · '.join(t.get('devices',[])))]
@@ -22,15 +23,35 @@ def improve_pages():
   s=s.replace('<section id="work-community">','<!-- PHASE5 CONTEXT -->'+extra+'<!-- /PHASE5 CONTEXT --><section id="work-community">')
   # Clearly separate online entry activities from actual teacher files.
   resources=t['resources'];teacher=[r for r in resources if r['type'] in ['teacher-page','download']];online=[r for r in resources if r['type'] in ['quiz','web-worksheet']]
+  def teacher_info(r):
+   return esc(' · '.join(r.get('files',[]))) or '수업 활용 안내와 예시 보기'
   def links(rs):
-   return ''.join(f'<a class="resource-link" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer" data-action="{"quiz_open" if r["type"]=="quiz" else "worksheet_open" if r["type"]=="web-worksheet" else "resource_open"}" data-resource-id="{esc(r["id"])}" data-resource-type="{r["type"]}"><span>{esc(r["title"])}</span><small>{"외부 로그인 필요 · " if r.get("loginRequired") else ""}{"자료 안내 · 파일과 이용 범위는 원문 확인" if r["type"]=="teacher-page" else "웹 퀴즈" if r["type"]=="quiz" else "웹 활동" if r["type"]=="web-worksheet" else esc(r["format"])}</small></a>' for r in rs)
+   return ''.join(f'<a class="resource-link" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer" data-action="{"quiz_open" if r["type"]=="quiz" else "worksheet_open" if r["type"]=="web-worksheet" else "resource_open"}" data-resource-id="{esc(r["id"])}" data-resource-type="{r["type"]}"><span>{esc(r["title"])}</span><small>{"외부 로그인 필요 · " if r.get("loginRequired") else ""}{teacher_info(r) if r["type"]=="teacher-page" else "웹 퀴즈" if r["type"]=="quiz" else "웹 활동" if r["type"]=="web-worksheet" else esc(r["format"])}</small></a>' for r in rs)
   content=('<section><h2>수업 전 웹 활동</h2><div class="resources">'+links(online)+'</div></section>' if online else '')
   content+='<section><h2>교사용 자료</h2>'+('<div class="resources">'+links(teacher)+'</div>' if teacher else '<p class="muted">연결된 PPT·PDF·활동지 파일이 없습니다. 프로그램은 바로 체험할 수 있습니다.</p>')+'</section>'
   s=re.sub(r'<section><h2>웹 활동과 교사용 자료</h2>.*?</section>',content,s,flags=re.S) if resources else s.replace('<section id="work-community">',content+'<section id="work-community">')
   p.write_text(s,encoding='utf8')
 
 def allowed_files():
- return build_public.allowed_files()+['assets/brand.css','assets/archive.css','assets/phase5.js','assets/profile.css','assets/brand/creation-still-life.webp','assets/fonts/PretendardVariable.woff2','assets/fonts/OFL.txt','data/editorial.json','data/social-content.json','about/index.html']
+ qr=[]
+ for work in build_catalog.read('data/content.json'):
+  qr.append(f"assets/qr/{work['id']}-game.png")
+  if any(r['type']=='quiz' for r in work['resources']):
+   qr.append(f"assets/qr/{work['id']}-quiz.png")
+ studio=['assets/studio.css',
+         'assets/studio-base.css',
+         'assets/studio.js',
+         'assets/studio/game.jpg',
+         'assets/studio/throin-logo.png',
+         'assets/fonts/SUIT.woff2',
+         'assets/fonts/SUIT-OFL.txt',
+         'assets/fonts/NotoSerifKR-OFL.txt',
+         'assets/fonts/StudioSerif.ttf',
+         'assets/studio/future.webp',
+         'assets/studio/studio.webp',
+         'assets/studio/works.webp',
+         'assets/studio/objects.webp']
+ return build_public.allowed_files()+studio+qr+['assets/brand.css','assets/archive.css','assets/phase5.js','assets/profile.css','assets/brand/creation-still-life.webp','assets/fonts/PretendardVariable.woff2','assets/fonts/OFL.txt','data/editorial.json','data/social-content.json','about/index.html']
 
 def build():
  build_catalog.build();improve_pages()

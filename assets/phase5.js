@@ -1,31 +1,21 @@
-/* Editorial UI only. Authentication, data permissions and feature flags live elsewhere. */
 (() => {
   'use strict';
-  const nav=document.querySelector('.nav-links'),toggle=document.querySelector('.nav-toggle');
-  function closeMenu(){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}
-  toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
-  nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){closeMenu();toggle.focus();}});
-  const grade=document.querySelector('#grade-filter');
-  grade.innerHTML+=[...new Set(publicWorks.flatMap(t=>t.grades))].sort().map(g=>`<option value="${g}">${g}학년</option>`).join('');
-  grade.addEventListener('change',()=>{state.grade=grade.value;renderTools();});
-  const resources=publicWorks.filter(t=>t.resources.some(r=>['teacher-page','download'].includes(r.type)));
-  for(const [id,values,suffix] of [['resource-subject',resources.flatMap(t=>t.subjects),''],['resource-grade',resources.flatMap(t=>t.grades),'학년'],['resource-unit',resources.flatMap(t=>t.units.map(u=>u.name)),'']]){
-    const select=document.getElementById(id);select.innerHTML+=[...new Set(values)].sort().map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v+suffix)}</option>`).join('');
-  }
-  for(const id of ['resource-search','resource-subject','resource-grade','resource-unit','resource-format'])document.getElementById(id).addEventListener(id==='resource-search'?'input':'change',renderTeacherLibrary);
-  fetch('data/editorial.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(({monthly:m})=>{
-    const now=new Date(),month=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-    document.getElementById('monthly-label').textContent=m.month===month?'이달의 수업 제안':`${m.month.replace('-','년 ')}월 수업 제안`;
-    document.getElementById('monthly-title').textContent=m.title;document.getElementById('monthly-copy').textContent=m.description;
-    document.getElementById('monthly-list').innerHTML=m.workIds.map(id=>publicWorks.find(t=>t.id===id)).filter(Boolean).map(t=>`<button class="monthly-link" data-tool="${t.id}" data-placement="recommended"><img src="${t.thumbnail.variants[0].src}" width="128" height="72" alt="" loading="lazy"><span><strong>${escapeHTML(t.title)}</strong><small>${escapeHTML(t.curriculumLabel||t.kind)}</small></span><span aria-hidden="true">↗</span></button>`).join('');
-  }).catch(()=>{document.getElementById('monthly').hidden=true;});
+  const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let socialPosts=[],checkedAt='',failed=false,automatic=false,stale=false,selectedSocial='all',socialStates={};
   const safeURL=(value,hosts)=>{try{let u=new URL(value);return u.protocol==='https:'&&hosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))?u.href:null;}catch{return null;}};
   const hosts={youtube:['youtube.com','youtu.be'],instagram:['instagram.com'],threads:['threads.com','threads.net']};
+  const more=document.getElementById('more-social');
+  function expand(open){
+    more.setAttribute('aria-expanded',String(open));
+    more.textContent=open?'소식 접기':'소식 더 보기';
+    document.getElementById('social-grid').classList.toggle('expanded',open);
+  }
+  more.addEventListener('click',()=>expand(more.getAttribute('aria-expanded')!=='true'));
   function renderSocial(platform='all'){
+    if(selectedSocial!==platform) expand(false);
     selectedSocial=platform;
     const posts=socialPosts.filter(p=>(p.platform==='youtube'||(socialStates[p.platform]?.state==='connected'&&Date.now()-Date.parse(socialStates[p.platform]?.checkedAt)<35*60000))&&(platform==='all'||p.platform===platform)).slice(0,12);
+    more.hidden=posts.length<=3;
     document.querySelectorAll('[data-social]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.social===platform)));
     document.getElementById('social-grid').innerHTML=posts.length?posts.map(p=>{
       const thumb=safeURL(p.thumbnail,['ytimg.com','instagram.com','cdninstagram.com']);
@@ -75,6 +65,4 @@
   setInterval(()=>{if(!document.hidden)social();},5*60000);
   setInterval(()=>{let expired=false;for(const p of ['instagram','threads'])if(socialStates[p]?.state==='connected'&&Date.now()-Date.parse(socialStates[p].checkedAt)>=35*60000){socialStates[p].state='stale';socialPosts=socialPosts.filter(x=>x.platform!==p);expired=true;}if(expired)renderSocial(selectedSocial);},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderSocial(selectedSocial);social();}});
-  function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.querySelector('.progress').style.width=`${range>0?scrollY/range*100:0}%`;}
-  addEventListener('scroll',progress,{passive:true});progress();
 })();

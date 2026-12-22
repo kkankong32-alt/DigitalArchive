@@ -82,6 +82,18 @@
         "source": null,
         "verifiedAt": "2026-12-22",
         "verificationNote": null
+      },
+      {
+        "id": "etc-robot-repair-teacher",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/together/37627567",
+        "loginRequired": true,
+        "files": [
+          "수업용 PPTX",
+          "교사용 안내서 PDF"
+        ],
+        "verifiedAt": "2026-12-22"
       }
     ],
     "videos": [
@@ -211,9 +223,31 @@
         "source": null,
         "verifiedAt": "2026-12-14",
         "verificationNote": null
+      },
+      {
+        "id": "sci-100ttf-teacher",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/together/37625759",
+        "loginRequired": true,
+        "files": [
+          "학생용 그림 플레이 가이드 · PDF 6쪽",
+          "교사용 빠른 수업 활용 안내 · PDF 2쪽",
+          "교사용 상세 가이드 · PDF 53장",
+          "교사용 상세 가이드 · PPTX 53장"
+        ],
+        "verifiedAt": "2026-12-22"
       }
     ],
-    "videos": [],
+    "videos": [
+      {
+        "videoId": "IPjiq0vNGx4",
+        "title": "100 투 더 퓨처 · 수업 활용 영상",
+        "url": "https://youtu.be/IPjiq0vNGx4",
+        "type": "youtube",
+        "purpose": "활용 안내"
+      }
+    ],
     "awards": [],
     "creator": null,
     "contributors": [],
@@ -284,7 +318,16 @@
     "expectedOutcome": null,
     "features": [],
     "intent": null,
-    "resources": [],
+    "resources": [
+      {
+        "id": "sci-body-indischool",
+        "title": "인디스쿨 수업 활용 안내",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/together/37622434",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22"
+      }
+    ],
     "videos": [],
     "awards": [
       {
@@ -383,6 +426,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-linegraph-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37612210",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "개념 복습과 퀴즈 해설 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -485,6 +539,19 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-binteumeopsi-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37612639",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "개념 복습과 퀴즈 해설 PPTX",
+          "사용 설명서 PDF",
+          "한눈에 보기 PDF"
+        ]
       }
     ],
     "videos": [
@@ -589,6 +656,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "sci-gas-lab-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libScience/37613392",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "개념 복습과 10문제 퀴즈 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -690,6 +768,18 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-square-exit-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37612147",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "개념 복습과 입장 퀴즈 PPTX",
+          "교사용 이상 현상 23종 비교 도감 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -787,6 +877,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-fraction-cafe-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37601450",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "분수카페 수업용 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -889,6 +990,18 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-triangle-art-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37608102",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "폴리곤 아트 수업 자료 3종 ZIP",
+          "개념 복습과 입장 퀴즈 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -993,6 +1106,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-ruler-island-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37610044",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "소수 탐험 개념 복습과 퀴즈 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -1097,6 +1221,18 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "sci-food-chain-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libScience/37610524",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "개념 복습과 10문제 퀴즈 PPTX",
+          "교사용 그림 매뉴얼 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -1194,6 +1330,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-patterncraft-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37588833",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "규칙과 관계 단원 정리 활동 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -1307,15 +1454,18 @@
         "id": "math-angle-indischool",
         "title": "인디스쿨 자료 보기",
         "type": "teacher-page",
-        "url": "https://indischool.com/boards/libMath/37562318?key=PNvsc9Y6eHRAxoNv#reply-54637043",
+        "url": "https://indischool.com/boards/libMath/37562318",
         "format": null,
         "fileSize": null,
         "version": null,
         "loginRequired": true,
         "license": null,
-        "source": "https://indischool.com/boards/libMath/37562318?key=PNvsc9Y6eHRAxoNv#reply-54637043",
-        "verifiedAt": null,
-        "verificationNote": "기존 공개 링크 보존; 파일 내용과 배포 권한 별도 확인 필요"
+        "source": "https://indischool.com/boards/libMath/37562318",
+        "verifiedAt": "2026-12-22",
+        "verificationNote": "원문과 첨부 목록 확인. 파일은 인디스쿨에서 제공.",
+        "files": [
+          "각 잡아라 십이지신 레이스 패키지 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -1419,8 +1569,11 @@
         "loginRequired": true,
         "license": null,
         "source": "https://indischool.com/boards/libMath/37572591",
-        "verifiedAt": null,
-        "verificationNote": "기존 공개 링크 보존; 파일 내용과 배포 권한 별도 확인 필요"
+        "verifiedAt": "2026-12-22",
+        "verificationNote": "원문과 첨부 목록 확인. 파일은 인디스쿨에서 제공.",
+        "files": [
+          "우주 연산 수비대 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -1518,6 +1671,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "math-shape-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37583264",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "평면도형의 이동 퀴즈·게임·PPT 묶음 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -1601,7 +1765,19 @@
     "expectedOutcome": null,
     "features": [],
     "intent": null,
-    "resources": [],
+    "resources": [
+      {
+        "id": "math-bargraph-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37583938",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "막대그래프 참교육 ZIP"
+        ]
+      }
+    ],
     "videos": [
       {
         "videoId": "P6ZXg-JxxRA",
@@ -1697,6 +1873,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "sci-supermicro-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libScience/37591199",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "단원 정리 퀴즈와 게임 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -1807,8 +1994,11 @@
         "loginRequired": true,
         "license": null,
         "source": "https://indischool.com/boards/libScience/37565032",
-        "verifiedAt": null,
-        "verificationNote": "기존 공개 링크 보존; 파일 내용과 배포 권한 별도 확인 필요"
+        "verifiedAt": "2026-12-22",
+        "verificationNote": "원문과 첨부 목록 확인. 파일은 인디스쿨에서 제공.",
+        "files": [
+          "자석 월드컵 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -1919,8 +2109,13 @@
         "loginRequired": true,
         "license": null,
         "source": "https://indischool.com/boards/libScience/37577682",
-        "verifiedAt": null,
-        "verificationNote": "기존 공개 링크 보존; 파일 내용과 배포 권한 별도 확인 필요"
+        "verifiedAt": "2026-12-22",
+        "verificationNote": "원문과 첨부 목록 확인. 파일은 인디스쿨에서 제공.",
+        "files": [
+          "물의 상태 변화 수업용 PPTX",
+          "퀴즈 ZIP",
+          "물의 상태 변화 런 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -2018,6 +2213,19 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "sci-earthquake-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libScience/37586815",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "지질 연구소 탈출 대작전 PPTX",
+          "땅의 변화 퀴즈 ZIP",
+          "방탈출 게임 ZIP"
+        ]
       }
     ],
     "videos": [
@@ -2113,6 +2321,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "sci-earthmotion-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libScience/37601440",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "태양계 확장판 사용 설명서 PDF"
+        ]
       }
     ],
     "videos": [
@@ -2224,6 +2443,17 @@
         "source": null,
         "verifiedAt": null,
         "verificationNote": null
+      },
+      {
+        "id": "etc-demonhunter-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libExtra/37589476",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "AI 디지털 윤리 교육 자료 PPTX"
+        ]
       }
     ],
     "videos": [
@@ -2316,7 +2546,19 @@
     "expectedOutcome": null,
     "features": [],
     "intent": null,
-    "resources": [],
+    "resources": [
+      {
+        "id": "soc-busan-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libSociety/37569239",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "부산·경남 택배의 민족 ZIP"
+        ]
+      }
+    ],
     "videos": [],
     "awards": [],
     "creator": null,
@@ -2392,7 +2634,19 @@
     "expectedOutcome": null,
     "features": [],
     "intent": null,
-    "resources": [],
+    "resources": [
+      {
+        "id": "soc-gyeongnam-indischool",
+        "title": "인디스쿨 수업 자료",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libSociety/37569239",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22",
+        "files": [
+          "부산·경남 택배의 민족 ZIP"
+        ]
+      }
+    ],
     "videos": [],
     "awards": [],
     "creator": null,
@@ -2466,7 +2720,16 @@
     "expectedOutcome": null,
     "features": [],
     "intent": null,
-    "resources": [],
+    "resources": [
+      {
+        "id": "math-fractioncraft-indischool",
+        "title": "인디스쿨 수업 활용 안내",
+        "type": "teacher-page",
+        "url": "https://indischool.com/boards/libMath/37589137",
+        "loginRequired": true,
+        "verifiedAt": "2026-12-22"
+      }
+    ],
     "videos": [],
     "awards": [],
     "creator": null,

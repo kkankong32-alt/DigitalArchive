@@ -13,7 +13,16 @@ check('Robot repair: classroom search, quiz and preview',()=>{
 check('Search: grade-semester, whitespace, alias, resource tag',()=>{
  assert.deepEqual(core.select(data,{query:'4-2 분수'},site).map(t=>t.id),['math-fraction-cafe']);
  assert.deepEqual(core.select(data,{query:'각 잡아라'},site).map(t=>t.id),['math-angle']);
- assert.equal(core.select(data,{query:'교사용 자료'},site).length,4);
+ assert.equal(core.select(data,{query:'교사용 자료'},site).length,25);
+ const posts=data.map(w=>w.resources.find(r=>r.type==='teacher-page'));
+ assert.equal(new Set(posts.map(p=>p.url)).size,24);
+ assert.equal(posts.filter(p=>p.files?.length).length,23);
+ assert.deepEqual(data.filter(w=>!w.resources.some(r=>r.files?.length)).map(w=>w.id),['sci-body','math-fractioncraft']);
+ assert.ok(posts.every(p=>p.loginRequired && !p.url.includes('?')));
+ for (const [id,post] of [['etc-robot-repair','37627567'],['sci-100ttf','37625759']]) {
+  const work=data.find(t=>t.id===id);
+  assert.equal(work.resources.find(r=>r.type==='teacher-page').url,'https://indischool.com/boards/together/'+post);
+ }
  assert.ok(core.select(data,{query:'창작 게임'},site).length>0);
  assert.equal(core.select(data,{query:'존재하지않는검색어'},site).length,0);
 });
@@ -64,4 +73,3 @@ check('GA bootstrap uses same ID once, suppresses local hits, removes sensitive 
  assert.equal(prod.ctx.path,'/DigitalArchive/');
 });
 console.log(JSON.stringify({result:'PASS',checks}));
-

@@ -14,7 +14,14 @@ for a,b in zip(old['TOOLS'],existing):
  for key in ['id','title','kind','gameUrl','actionLabel','aliases']:assert a.get(key,[])==b.get(key,[]),(a['id'],key)
  assert a['desc']==b['description'] and a['subject']==b['curriculumLabel'] and a['curriculum']==b['curriculum']
  assert a['img']==b['thumbnail']['original'] and a['cover']['variants']==b['thumbnail']['variants']
- assert a['resources']==[{'id':r['id'],'title':r['title'],'type':r['type'],'url':r['url'],'requiresLogin':r['loginRequired']} for r in b['resources']]
+ # Preserve every original resource, including order. The angle post now opens
+ # at the article itself, without the old comment fragment and query key.
+ legacy=[dict(r) for r in a['resources']]
+ for r in legacy:
+  if r['id']=='math-angle-indischool':r['url']=r['url'].split('?')[0]
+ expected=[{'id':r['id'],'title':r['title'],'type':r['type'],'url':r['url'],'requiresLogin':r['loginRequired']} for r in b['resources']]
+ assert legacy==expected[:len(legacy)]
+ assert all(r['type']=='teacher-page' for r in expected[len(legacy):])
  assert a['videos']==[{'id':v['videoId'],'title':v['title'],'url':v['url']} for v in b['videos']]
  assert a.get('isNew',False)==b['provenance']['phase1New']
  if a.get('award'):assert a['award'] in [v.get('legacyLabel',v['label']) for v in b['awards']]
@@ -28,6 +35,15 @@ for a,b in zip(old['TOOLS'],existing):
  assert Image.open(ROOT/'assets/social'/f"{b['id']}.jpg").size==(1200,630)
 vod=json.JSONDecoder().raw_decode((ROOT/'assets/vod.js').read_text(encoding='utf8').split('const VIDEOS=',1)[1])[0]
 assert vod==old['VIDEOS'] and sum(len(g['videos']) for g in vod)==193
+for work in new:
+ resources=[r for r in work['resources'] if r['type']=='teacher-page']
+ assert len(resources)==1,work['id']
+ link=resources[0]
+ assert link['loginRequired'] and re.fullmatch(r'https://indischool\.com/boards/(?:libMath|libScience|libExtra|libSociety|together)/[0-9]+',link['url'])
+ page=(ROOT/'works'/work['id']/'index.html').read_text(encoding='utf8')
+ assert link['url'] in page and all(f in page for f in link.get('files',[]))
+ for kind in ['game']+(['quiz'] if any(r['type']=='quiz' for r in work['resources']) else []):
+  with Image.open(ROOT/'assets/qr'/f"{work['id']}-{kind}.png") as qr:qr.verify()
 baseline=subprocess.check_output(['git','-c','safe.directory='+str(ROOT).replace('\\','/'),'show','1dd6c693d64f312263da6237bb25b980ef9360ea:index.html'],cwd=ROOT).decode('utf8')
 h=(ROOT/'index.html').read_text(encoding='utf8')
 assert re.findall(r'<iframe[^>]+>',baseline)==re.findall(r'<iframe[^>]+>',h)
