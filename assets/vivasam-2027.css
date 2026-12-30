@@ -1,0 +1,92 @@
+#viva-vote, #viva-mini {
+  font: 500 16px/1.5 Suit,sans-serif;
+  letter-spacing: -.035em;
+  color: #172f2b;
+  text-align: center;
+}
+#viva-vote {
+  width: min(calc(100% - 32px),466px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0 23px;
+  background: #fffefb;
+  border: none;
+  border-radius: 23px;
+  box-shadow: 0 24px 70px #00171455,0 3px 8px #00171426;
+}
+#viva-vote::backdrop {background: rgba(4,24,23,.62); backdrop-filter: blur(3px)}
+.viva-top,.viva-top span,.viva-options,.viva-options button,.viva-entry,.viva-cta,#viva-date,#viva-mini {
+  display: flex; align-items: center; justify-content: center;
+}
+.viva-top,.viva-options {justify-content: space-between}
+.viva-top {min-height: 56px; font-weight: 850; font-size: 15px; color: #155549; gap: 5px}
+.viva-top span {gap: 8px}
+.viva-x {display: grid; place-items: center; width: 44px; margin-right: -10px; flex: none; border-radius: 50%}
+.viva-x:hover {background: #edf2ed}
+.viva-x:focus-visible {outline-offset: -4px}
+/* Display only the candidate artwork, excluding the score below the cover. */
+.viva-poster {
+  background: #093122 url('studio/vivasam-2027.png') 56.47% 19.41% / 118.28% auto no-repeat;
+  aspect-ratio: 465/261;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #11281d0a;
+}
+.viva-entry {margin: 19px 0 7px; gap: 9px; flex-wrap: wrap; font-size: 14px; font-weight: 720; color: #53635f}
+.viva-entry b {color: #155549; background: #e5f1eb; padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 800}
+#viva-title {margin: 0 0 7px; font: 920 32px/1.3 Suit,sans-serif; letter-spacing: -.055em}
+#viva-message {color: #374945; font-size: 16px; margin: 0 0 17px; font-weight: 560; line-height: 1.55; text-wrap: pretty}
+.viva-cta {gap: 10px; border-radius: 11px; min-height: 55px; background: #ffda91; color: #103930; font-weight: 900; font-size: 19px; box-shadow: inset 0 -1px 0 #ae77191a}
+.viva-cta:hover {background: #ffcd6c}
+#viva-date {gap: 7px; margin: 11px 0 15px; color: #56645f; font-size: 13px; font-weight: 640; flex-wrap: wrap}
+#viva-date strong {color: #a93819; font-weight: 850}
+#viva-date span {padding-left: 7px; border-left: 1px solid #c2c9c4}
+.viva-options {border-top: 1px solid #e7e8e0}
+.viva-options button {font-size: 14px; font-weight: 670; color: #53635f; min-height: 50px; gap: 5px}
+.viva-options button:hover {text-decoration: underline}
+#viva-mini {
+  position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 12;
+  min-height: 50px; padding: 0 20px; gap: 9px;
+  color: #fffdfa; font-weight: 800; background: #104c40; box-shadow: 0 7px 23px #142c2540;
+  border-radius: 50px; border: 1px solid #ffffff85;
+}
+#viva-mini svg,#viva-mini small {color: #ffda91; font-weight: 820}
+body:has(header.expanded,dialog[open]) #viva-mini {display: none}
+@media(max-width:1000px){
+  #viva-mini {position:static;margin:-4px 0 12px auto;min-height:44px;font-size:14px;box-shadow:0 3px 9px #142c251c}
+}
+@media(max-width:680px){
+  #viva-vote {width:calc(100% - 24px);max-width:466px;padding:0 16px;border-radius:18px}
+  .viva-top {min-height:48px;font-size:14px}
+  .viva-entry {margin-top:15px}
+  #viva-title {font-size:clamp(23px,6.8vw,28px)}
+  #viva-message {font-size:clamp(13px,3.95vw,16px);margin-bottom:14px}
+  .viva-cta {font-size:17px;min-height:49px}
+  .viva-options button {font-size:13px;min-height:45px}
+  #viva-date {font-size:12px;margin:10px 0 12px}
+}
+@media(max-height:740px) and (min-width:500px){
+  #viva-vote {width:400px}
+  .viva-top {min-height:46px}
+  .viva-entry {margin:12px 0 4px}
+  #viva-title {font-size:27px}
+  #viva-message {font-size:15px;margin-bottom:12px}
+  .viva-cta {min-height:46px}
+  #viva-date {margin:8px 0 11px}
+  .viva-options button {min-height:44px}
+}
+@media(max-height:630px){
+  .viva-poster {width:min(84%,290px);margin:auto}
+  .viva-top {min-height:44px}
+  .viva-entry {margin:10px 0 3px}
+  #viva-title {font-size:23px}
+  #viva-message {margin-bottom:10px}
+  #viva-date {margin:8px 0}
+  .viva-cta {min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #viva-vote[open] {animation:viva-appear .24s ease-out both}
+  @keyframes viva-appear {from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:none}}
+}

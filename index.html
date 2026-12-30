@@ -20,6 +20,7 @@
 <link rel="preload" as="font" href="assets/fonts/SUIT.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/studio-base.css?v=1222">
 <link rel="stylesheet" href="assets/studio.css?v=1222-projects">
+<link rel="stylesheet" href="assets/vivasam-2027.css">
 </head>
 <body class="c hybrid">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -31,12 +32,38 @@
 <footer></footer>
 <dialog id="board" aria-labelledby="boardTitle"></dialog>
 <div id="toast" role="status"></div>
+<template id="viva-campaign">
+  <button type="button" id="viva-mini" hidden aria-haspopup="dialog" aria-controls="viva-vote">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 3 12A6 6 0 0 1 12 4a6 6 0 0 1 9 8Z"/></svg>
+    비바샘 인기투표 <small>1.17까지</small>
+  </button>
+  <dialog id="viva-vote" aria-labelledby="viva-title" aria-describedby="viva-message viva-date">
+    <div class="viva-top">
+      <span><svg width="23" height="23" viewBox="0 0 24 24" stroke="#8b5714" stroke-width="1.65" stroke-linejoin="round" fill="#ffdb97" aria-hidden="true"><path d="M6 5H2q0 7 6 7M18 5h4q0 7-6 7M6 3h12v5a6 6 0 0 1-12 0Z"/><path d="M12 14v5M7 21h10l-1-2H8Z"/></svg>비바샘 현장 수업 연구대회</span>
+      <button type="button" class="viva-x" aria-label="팝업 접기" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="viva-poster" role="img" aria-label="후보 목록에서 찾으실 초록색 표지, 딸깍, 수업이 켜진다"></div>
+    <div class="viva-entry"><b>본선 진출</b>부산 ○ ○초 · 김○훈 선생님</div>
+    <h2 id="viva-title">딸깍, 수업이 켜진다</h2>
+    <p id="viva-message">이곳에서 나눈 수업 도구 15개를 한데 모았습니다.<br>수업에 도움이 되셨다면 한 표로 응원해 주세요. ^^</p>
+    <a class="viva-cta" href="https://www.vivasam.com/classContest/vote#workConts" target="_blank" rel="noopener noreferrer" aria-label="비바샘 투표하러 가기 (후보 목록, 새 창)">
+      비바샘 투표하러 가기
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg>
+    </a>
+    <div id="viva-date"><strong>1월 17일(일) 23:59까지</strong><span>로그인 및 교사 인증 필요</span></div>
+    <div class="viva-options">
+      <button type="button" id="viva-done"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 4 4 10-10"/></svg>이미 투표했어요</button>
+      <button type="button" id="viva-fold">작게 접기</button>
+    </div>
+  </dialog>
+</template>
 <script src="assets/catalog.js?v=7498ff8157de"></script>
 <script src="assets/vod.js"></script>
 <script src="assets/archive-core.js"></script>
 <script src="assets/analytics.js"></script>
 <script src="assets/community-config.js?v=1222"></script>
 <script src="assets/studio.js?v=1222-projects"></script>
+<script src="assets/vivasam-2027.js"></script>
 <script src="assets/phase5.js?v=1222"></script>
 <script type="module" src="assets/community-widget.mjs"></script>
 </body></html>
